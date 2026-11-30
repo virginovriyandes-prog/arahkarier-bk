@@ -15,7 +15,7 @@
             --navy-950: #0F2544; --navy-900: #183B6B; --navy-800: #25528F; --navy-700: #396EB5;
             --pastel-50: #F2F8FF; --pastel-100: #E2F0FE; --pastel-200: #C6E2FC; --pastel-300: #9ACBF9;
             --gold-400: #FFC55A; --gold-500: #F4A938; --gold-600: #D88B1C; --gold-100: #FFF5E0;
-            --wa-green: #22C55E; --wa-dark: #15803D; --surface: #FFFFFF;
+            --wa-green: #22C55E; --wa-dark: #15803D;
             --text-main: #162B47; --text-sub: #546B87; --text-muted: #7F95B0; --border: #D8E8F8;
             --success: #16A34A; --success-bg: #E8F9EE; --danger: #E11D48; --danger-bg: #FFF0F3;
             --shadow-soft: 0 10px 28px rgba(24,59,107,0.08);
@@ -52,15 +52,27 @@
         .alert-box.success { display: block; background: var(--success-bg); color: var(--success); border: 1.5px solid #BBF7D0; }
         .alert-box.warn { display: block; background: var(--gold-100); color: #8A5306; border: 1.5px solid #F7D488; }
 
-        .field { margin-bottom: 13px; }
-        .field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--navy-900); margin-bottom: 5px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12.8px; font-weight: 800; color: var(--navy-900); margin-bottom: 5px; }
         .input-wrap { position: relative; display: flex; align-items: center; }
         .field input, .field select, .field textarea { width: 100%; padding: 10px 14px; border: 2px solid var(--border); border-radius: 13px; background: var(--pastel-50); color: var(--text-main); font-size: 13.5px; font-weight: 600; outline: none; transition: 0.2s; }
         .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy-700); background: #fff; }
         .field input.field-error, .field textarea.field-error, .field select.field-error { border-color: var(--danger) !important; background: var(--danger-bg) !important; box-shadow: 0 0 0 3px rgba(225,29,72,0.14) !important; }
-        .field textarea { resize: vertical; min-height: 80px; }
+        .field textarea { resize: vertical; min-height: 78px; }
         .pwd-toggle { position: absolute; right: 12px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; }
         .info-tip { background: var(--pastel-100); border: 1.5px dashed var(--pastel-300); color: var(--navy-900); padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-bottom: 15px; }
+
+        /* PILIHAN CHIPS KENALI DIRI */
+        .choice-group { background: var(--pastel-50); border: 2px solid var(--border); border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; transition: 0.2s; }
+        .choice-group.choice-error { border-color: var(--danger); background: var(--danger-bg); }
+        .choice-group-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .choice-group-title span { font-size: 13px; font-weight: 800; color: var(--navy-900); }
+        .choice-group-title small { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+        .choice-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .choice-pill { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--pastel-300); background: #fff; color: var(--text-main); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.16s; }
+        .choice-pill:hover { border-color: var(--navy-700); background: var(--pastel-100); }
+        .choice-pill.selected { background: var(--success-bg); border-color: var(--success); color: var(--success); box-shadow: 0 3px 10px rgba(22,163,74,0.14); }
+        .choice-pill.selected::before { content: '✓ '; font-weight: 800; }
 
         /* BUTTONS */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; border: none; transition: transform 0.2s var(--bounce); text-decoration: none; }
@@ -122,7 +134,14 @@
         .prog-track { width: 100%; height: 12px; background: var(--pastel-100); border-radius: 99px; overflow: hidden; margin: 9px 0 7px; }
         .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg,var(--navy-700),var(--gold-400)); transition: width 0.4s ease; }
 
-        .saved-panel { margin-top: 16px; background: #F2FBF6; border: 2px solid #BCEAD0; border-radius: 16px; padding: 15px 17px; }
+        /* FEEDBACK & REKOMENDASI JURUSAN */
+        .feedback-card { margin-top: 18px; background: linear-gradient(145deg, #FFFDF7, #F2F8FF); border: 2px solid var(--gold-400); border-radius: 20px; padding: 18px 20px; box-shadow: 0 10px 24px rgba(244,169,56,0.14); animation: popIn 0.3s ease; }
+        .feedback-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .major-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+        .major-chip { background: #fff; border: 1.5px solid var(--pastel-300); color: var(--navy-900); padding: 6px 12px; border-radius: 99px; font-size: 12.2px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.18s; }
+        .major-chip:hover { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+
+        .saved-panel { margin-top: 14px; background: #F2FBF6; border: 2px solid #BCEAD0; border-radius: 16px; padding: 15px 17px; }
         .saved-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
         .saved-panel-head h4 { color: var(--success); font-size: 14.5px; }
         .saved-panel ul { padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
@@ -152,6 +171,7 @@
         .pill-btn { padding: 8px 15px; border-radius: 99px; border: 2px solid var(--border); background: #fff; color: var(--text-sub); font-size: 12.5px; font-weight: 800; cursor: pointer; }
         .pill-btn.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
         .pathway-card { background: #fff; border: 2px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-soft); }
+        .pathway-card.rec-highlight { border-color: var(--gold-400); background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%); }
         .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
         .tag-navy { background: var(--pastel-100); color: var(--navy-900); }
         .tag-gold { background: var(--gold-100); color: #9A5E08; }
@@ -418,17 +438,17 @@
                         <span class="tag tag-navy" id="progPercentText">0% Selesai</span>
                     </div>
                     <div class="prog-track"><div class="prog-fill" id="progBarFill"></div></div>
-                    <p style="font-size:12.5px; color:var(--text-sub); font-weight:600;" id="progHintText">Langkah pertama: Coba isi refleksi ringan di menu Kenali Diri yuk!</p>
+                    <p style="font-size:12.5px; color:var(--text-sub); font-weight:600;" id="progHintText">Langkah pertama: Coba pilih minat & isi refleksi ringan di menu Kenali Diri yuk!</p>
                 </div>
 
                 <div class="grid-2" style="margin-bottom:18px;">
                     <div class="quick-card" onclick="openStudentPage('kenali')">
                         <div class="quick-icon" style="background:#E2F0FE; color:#183B6B;"><svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-                        <div><h3 style="font-size:16px;">1. Kenali Diri</h3><p style="font-size:12.5px; color:var(--text-sub);">Tulis minat, aktivitas favorit, dan kekuatanmu tanpa dinilai.</p></div>
+                        <div><h3 style="font-size:16px;">1. Kenali Diri</h3><p style="font-size:12.5px; color:var(--text-sub);">Pilih minat, aktivitas & kekuatan untuk mendapat saran jurusan yang cocok.</p></div>
                     </div>
                     <div class="quick-card" onclick="openStudentPage('jelajahi')">
                         <div class="quick-icon" style="background:#FFF5E0; color:#D88B1C;"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-                        <div><h3 style="font-size:16px;">2. Jelajahi Pilihan</h3><p style="font-size:12.5px; color:var(--text-sub);">Lihat peluang kuliah, vokasi, kerja, dan wirausaha + tautan resmi.</p></div>
+                        <div><h3 style="font-size:16px;">2. Jelajahi Pilihan</h3><p style="font-size:12.5px; color:var(--text-sub);">Eksplorasi jalur kuliah, vokasi, kerja & situs resmi sesuai minatmu.</p></div>
                     </div>
                     <div class="quick-card" onclick="openStudentPage('bandingkan')">
                         <div class="quick-icon" style="background:#E8F9EE; color:#16A34A;"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
@@ -451,16 +471,16 @@
                     <div class="card">
                         <h3 style="font-size:16px; margin-bottom:8px;">Cara Menggunakan Website</h3>
                         <ol style="padding-left:18px; font-size:13px; color:var(--text-sub); display:flex; flex-direction:column; gap:5px;">
-                            <li>Isi refleksi ringan di <strong>Kenali Diri</strong> sesuai kondisimu saat ini.</li>
-                            <li>Kenali beragam jalur lulusan SMA di <strong>Jelajahi Pilihan</strong>.</li>
-                            <li>Bandingkan beberapa opsi favoritmu secara terstruktur.</li>
+                            <li>Pilih minat, aktivitas & kekuatan di <strong>Kenali Diri</strong> lalu lengkapi ceritanya.</li>
+                            <li>Buka <strong>Jelajahi Pilihan</strong> & <strong>Artikel & Video</strong> yang otomatis menyesuaikan bidangmu.</li>
+                            <li>Bandingkan beberapa opsi favoritmu di <strong>Bandingkan Pilihan</strong>.</li>
                             <li>Susun langkah terdekat, konsultasi BK, lalu unduh <strong>Ringkasan PDF</strong>.</li>
                         </ol>
                     </div>
                     <div class="card card-pastel">
                         <h3 style="font-size:16px; margin-bottom:8px;">Batasan Produk & Privasi</h3>
                         <ul style="padding-left:18px; font-size:13px; color:var(--navy-900); display:flex; flex-direction:column; gap:5px; font-weight:600;">
-                            <li>Bukan alat tes IQ, diagnosis psikologis, atau penentu jurusan mutlak.</li>
+                            <li>Rekomendasi jurusan & materi bersifat panduan eksplorasi awal, bukan diagnosis mutlak.</li>
                             <li>Semua rencana bersifat sementara dan boleh ditinjau ulang kapan saja.</li>
                             <li>Tidak ada peringkat antar siswa—fokus pada perjalanan kariermu sendiri.</li>
                         </ul>
@@ -470,39 +490,56 @@
 
             <!-- 2. KENALI DIRI -->
             <section id="view-kenali" class="page-view">
-                <div class="page-head"><div><span class="page-badge">Langkah 1 • Eksplorasi Diri</span><h1 class="page-title">Kenali Diri</h1><p class="page-subtitle">Ceritakan minat dan kekuatan yang kamu rasakan tanpa label atau diagnosis.</p></div></div>
+                <div class="page-head"><div><span class="page-badge">Langkah 1 • Eksplorasi Diri</span><h1 class="page-title">Kenali Diri</h1><p class="page-subtitle">Pilih minat, aktivitas, dan kekuatanmu terlebih dahulu, lalu ceritakan secara singkat pada pertanyaan di bawahnya.</p></div></div>
                 <div class="cheer-banner">
                     <svg width="46" height="56" class="float-girl" style="flex-shrink:0;"><use href="#char-girl"/></svg>
-                    <div><strong>Pesan dari Nisa:</strong><p>Tidak ada jawaban benar atau salah. Tulis saja apa adanya sesuai hal yang kamu sukai sehari-hari.</p></div>
+                    <div><strong>Pesan dari Nisa:</strong><p>Klik pilihan yang paling menggambarkan dirimu (boleh pilih lebih dari satu), lalu ceritakan pengalamanmu. Hasilnya akan otomatis menyaring saran jurusan, situs resmi, serta artikel & video pendidikan untukmu!</p></div>
                 </div>
                 <div class="card">
                     <div id="alert-kenali" class="alert-box"></div>
                     <form id="formKenali" novalidate onsubmit="saveKenaliDiri(event)">
-                        <div class="field"><label>1. Bidang atau topik apa yang paling menarik perhatianmu akhir-akhir ini?</label><textarea id="kdMinat" placeholder="Contoh: Desain visual, teknologi komputer, membantu teman bercerita, bisnis kuliner..."></textarea></div>
-                        <div class="field"><label>2. Aktivitas yang kamu sukai</label><textarea id="kdAktivitas" placeholder="Aktivitas yang membuatmu bersemangat saat mengerjakannya..."></textarea></div>
-                        <div class="field"><label>3. Kekuatan yang kamu rasakan dalam dirimu</label><textarea id="kdKekuatan" placeholder="Contoh: Sabar, teliti, mudah beradaptasi, suka kerja tim, cepat belajar praktik..."></textarea></div>
-                        <div class="field"><label>4. Hal yang ingin kamu kembangkan sebelum/sesudah lulus SMA</label><textarea id="kdKembang" placeholder="Contoh: Berani presentasi, bahasa Inggris, disiplin waktu, skill komputer..."></textarea></div>
+                        <div class="choice-group" id="group-minat">
+                            <div class="choice-group-title"><span>1. Minat yang kamu pilih</span><small>Pilih minimal 1 bidang minat</small></div>
+                            <div class="choice-pills" id="pills-minat"></div>
+                        </div>
+                        <div class="choice-group" id="group-aktivitas">
+                            <div class="choice-group-title"><span>2. Aktivitas yang kamu sukai</span><small>Pilih minimal 1 aktivitas</small></div>
+                            <div class="choice-pills" id="pills-aktivitas"></div>
+                        </div>
+                        <div class="choice-group" id="group-kekuatan">
+                            <div class="choice-group-title"><span>3. Kekuatan yang kamu rasakan</span><small>Pilih minimal 1 kekuatan</small></div>
+                            <div class="choice-pills" id="pills-kekuatan"></div>
+                        </div>
+
+                        <div class="field"><label for="kdMinat">Minat: Kegiatan atau topik apa yang membuatmu lupa waktu? Ceritakan alasannya.</label><textarea id="kdMinat" placeholder="Contoh: Saya lupa waktu saat membuat desain poster atau merakit rangkaian alat, karena senang melihat ide jadi nyata."></textarea></div>
+                        <div class="field"><label for="kdAktivitas">Aktivitas yang disukai: Ceritakan satu aktivitas di sekolah atau di luar sekolah yang paling kamu nikmati belakangan ini.</label><textarea id="kdAktivitas" placeholder="Contoh: Ikut praktik bengkel/ekskul atau kerja kelompok proyek sekolah, karena senang praktik langsung."></textarea></div>
+                        <div class="field"><label for="kdKekuatan">Kekuatan yang dirasakan: Kemampuan apa yang menurutmu kamu miliki? Beri contoh situasi saat kamu memakainya.</label><textarea id="kdKekuatan" placeholder="Contoh: Saya teliti dan sabar saat membantu teman menyelesaikan tugas atau memeriksa detail pekerjaan."></textarea></div>
+                        <div class="field"><label for="kdKembang">Hal yang ingin dikembangkan: Keterampilan atau kebiasaan apa yang ingin kamu latih sebelum/sesudah lulus SMA?</label><textarea id="kdKembang" placeholder="Contoh: Ingin mengasah hitungan, bahasa Inggris, dan keberanian presentasi di depan umum."></textarea></div>
+
                         <div class="step-nav">
                             <button type="button" class="btn btn-outline btn-sm" onclick="openStudentPage('beranda')">← Beranda</button>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button type="submit" class="btn btn-gold btn-sm">Simpan Refleksi Diri</button>
+                                <button type="submit" class="btn btn-gold btn-sm">Simpan & Lihat Saran Jurusan</button>
                                 <button type="button" class="btn btn-navy btn-sm" onclick="nextFromKenali()">Lanjut ke Jelajahi Pilihan →</button>
                             </div>
                         </div>
                     </form>
+                    <div id="kenali-feedback-box"></div>
                     <div id="saved-kenali-box"></div>
                 </div>
             </section>
 
             <!-- 3. JELAJAHI PILIHAN -->
             <section id="view-jelajahi" class="page-view">
-                <div class="page-head"><div><span class="page-badge">Langkah 2 • Wawasan Pasca-SMA</span><h1 class="page-title">Jelajahi Pilihan</h1><p class="page-subtitle">Cek informasi ringkas dan tautan sumber resmi tiap jalur setelah lulus.</p></div></div>
+                <div class="page-head"><div><span class="page-badge">Langkah 2 • Wawasan Pasca-SMA</span><h1 class="page-title">Jelajahi Pilihan</h1><p class="page-subtitle">Rekomendasi jalur dan situs resmi yang disesuaikan dengan hasil Kenali Dirimu.</p></div></div>
+                <div id="jelajahi-connection-banner"></div>
                 <div class="pill-group" id="exploreFilters">
-                    <button class="pill-btn active" onclick="filterExplore('semua', this)">Semua Jalur</button>
-                    <button class="pill-btn" onclick="filterExplore('studi', this)">Studi Lanjut</button>
-                    <button class="pill-btn" onclick="filterExplore('vokasi', this)">Vokasi & Pelatihan</button>
-                    <button class="pill-btn" onclick="filterExplore('kerja', this)">Pekerjaan</button>
-                    <button class="pill-btn" onclick="filterExplore('wirausaha', this)">Wirausaha</button>
+                    <button class="pill-btn" id="pill-rekomendasi" onclick="filterExplore('rekomendasi')">★ Rekomendasi Untukmu</button>
+                    <button class="pill-btn active" id="pill-semua" onclick="filterExplore('semua')">Semua Jalur</button>
+                    <button class="pill-btn" onclick="filterExplore('studi')">Studi Lanjut</button>
+                    <button class="pill-btn" onclick="filterExplore('vokasi')">Vokasi & Pelatihan</button>
+                    <button class="pill-btn" onclick="filterExplore('kerja')">Pekerjaan</button>
+                    <button class="pill-btn" onclick="filterExplore('wirausaha')">Wirausaha</button>
                 </div>
                 <div class="grid-2" id="exploreGrid"></div>
                 <div class="card" style="padding:14px 20px; margin-top:16px;">
@@ -516,11 +553,12 @@
             <!-- 4. BANDINGKAN PILIHAN -->
             <section id="view-bandingkan" class="page-view">
                 <div class="page-head"><div><span class="page-badge">Langkah 3 • Timbang Alternatif</span><h1 class="page-title">Bandingkan Pilihan</h1><p class="page-subtitle">Timbang minat, persyaratan, biaya, lokasi, tenggat, dan info yang masih perlu dicari.</p></div></div>
+                <div id="bandingkan-quick-chips"></div>
                 <div class="card">
                     <div id="alert-compare" class="alert-box"></div>
                     <form id="formCompare" novalidate onsubmit="addComparison(event)">
                         <div class="grid-3">
-                            <div class="field"><label>Nama Pilihan / Jalur</label><input type="text" id="cmpNama" placeholder="Contoh: D3 Manajemen Informatika"></div>
+                            <div class="field"><label>Nama Pilihan / Jalur</label><input type="text" id="cmpNama" placeholder="Contoh: S1 Teknik Mesin / D3 Otomotif"></div>
                             <div class="field"><label>Tingkat Minat</label><select id="cmpMinat"><option value="Sangat Diminati">Sangat Diminati</option><option value="Cukup Diminati">Cukup Diminati</option><option value="Masih Dipertimbangkan">Masih Dipertimbangkan</option></select></div>
                             <div class="field"><label>Lokasi</label><input type="text" id="cmpLokasi" placeholder="Dalam kota / Luar kota"></div>
                         </div>
@@ -552,6 +590,7 @@
                     <svg width="48" height="58" class="float-boy" style="flex-shrink:0;"><use href="#char-boy"/></svg>
                     <div><strong>Tips dari Raka:</strong><p>Mulai dari satu tindakan paling dekat minggu ini, dan siapkan rencana cadangan (Plan B) biar hatimu lebih tenang!</p></div>
                 </div>
+                <div id="rencana-quick-chips"></div>
                 <div class="card">
                     <div id="alert-plan" class="alert-box"></div>
                     <form id="formPlan" novalidate onsubmit="addPlan(event)">
@@ -559,7 +598,7 @@
                             <div class="field"><label>Tujuan Sementara</label><input type="text" id="plnTujuan" placeholder="Contoh: Lolos jalur vokasi / siap kerja"></div>
                             <div class="field"><label>Tenggat Waktu</label><input type="date" id="plnTenggat"></div>
                         </div>
-                        <div class="field"><label>Tindakan Terdekat</label><input type="text" id="plnTindakan" placeholder="Contoh: Cek portal resmi SNPMB & diskusi dengan orang tua"></div>
+                        <div class="field"><label>Tindakan Terdekat</label><input type="text" id="plnTindakan" placeholder="Contoh: Cek portal resmi & diskusi dengan orang tua"></div>
                         <div class="grid-2">
                             <div class="field"><label>Dukungan yang Dibutuhkan</label><input type="text" id="plnDukungan" placeholder="Guru BK, orang tua, atau alumni"></div>
                             <div class="field"><label>Catatan Alternatif (Plan B)</label><input type="text" id="plnAlternatif" placeholder="Contoh: Daftar pelatihan BLK bersertifikat"></div>
@@ -578,13 +617,15 @@
 
             <!-- 6. ARTIKEL & VIDEO -->
             <section id="view-artikel" class="page-view">
-                <div class="page-head"><div><span class="page-badge">Pustaka Karier</span><h1 class="page-title">Artikel & Video Panduan</h1><p class="page-subtitle">Materi singkat tentang eksplorasi karier, sumber informasi, persiapan studi/kerja, dan keputusan.</p></div></div>
+                <div class="page-head"><div><span class="page-badge">Pustaka Pendidikan Karier</span><h1 class="page-title">Artikel & Video Panduan</h1><p class="page-subtitle">Materi edukasi perkuliahan, persiapan jurusan, dan referensi video sesuai bidang minat & bakatmu.</p></div></div>
+                <div id="artikel-connection-banner"></div>
                 <div class="pill-group" id="articleFilters">
-                    <button class="pill-btn active" onclick="filterArticles('semua', this)">Semua Topik</button>
-                    <button class="pill-btn" onclick="filterArticles('eksplorasi', this)">Eksplorasi Karier</button>
-                    <button class="pill-btn" onclick="filterArticles('sumber', this)">Sumber Informasi</button>
-                    <button class="pill-btn" onclick="filterArticles('persiapan', this)">Persiapan Studi & Kerja</button>
-                    <button class="pill-btn" onclick="filterArticles('keputusan', this)">Pengambilan Keputusan</button>
+                    <button class="pill-btn" id="art-pill-minat" onclick="filterArticles('minat')">★ Sesuai Minat & Bakatmu</button>
+                    <button class="pill-btn active" id="art-pill-semua" onclick="filterArticles('semua')">Semua Materi</button>
+                    <button class="pill-btn" onclick="filterArticles('eksplorasi')">Eksplorasi Karier</button>
+                    <button class="pill-btn" onclick="filterArticles('sumber')">Sumber Informasi</button>
+                    <button class="pill-btn" onclick="filterArticles('persiapan')">Persiapan Studi & Kerja</button>
+                    <button class="pill-btn" onclick="filterArticles('keputusan')">Pengambilan Keputusan</button>
                 </div>
                 <div class="grid-2" id="articleGrid"></div>
                 <div class="card" style="padding:14px 20px; margin-top:16px;">
@@ -693,7 +734,7 @@
         <main class="main-area">
             <section id="aview-adm-overview" class="admin-view active">
                 <div class="hero-banner" style="padding:24px 28px;">
-                    <div><div class="auth-chip">Real-Time Cloud Monitoring BK</div><h2 style="font-size:25px; margin-bottom:4px;">Halo, Admin Cera!</h2><p style="margin-bottom:0;">Klik <strong>Cek Progres</strong> untuk melihat detail isian siswa, atau langsung klik <strong>Unduh PDF</strong> untuk menyimpan laporannya.</p></div>
+                    <div><div class="auth-chip">Real-Time Cloud Monitoring BK</div><h2 style="font-size:25px; margin-bottom:4px;">Halo, Admin Cera!</h2><p style="margin-bottom:0;">Klik <strong>Cek Progres</strong> untuk melihat detail isian & rekomendasi jurusan siswa, atau klik <strong>Unduh PDF</strong>.</p></div>
                 </div>
                 <div class="grid-4" style="margin-bottom:18px;">
                     <div class="stat-tile"><div class="val" id="admStatActive">0</div><div class="lbl">Akun Aktif</div></div>
@@ -745,7 +786,7 @@
 
     <!-- MODAL ARTIKEL -->
     <div class="modal-overlay" id="articleModal" onclick="if(event.target===this) closeModal('articleModal')">
-        <div class="modal-card" style="max-width:640px;">
+        <div class="modal-card" style="max-width:650px;">
             <div class="modal-head">
                 <div><span class="tag tag-gold" id="artModalCat" style="margin-bottom:6px;">Topik</span><h2 id="artModalTitle" style="font-size:20px;">Judul</h2></div>
                 <button class="modal-close" onclick="closeModal('articleModal')">✕</button>
@@ -818,6 +859,273 @@
 
         let currentStudentEmail = null, currentStudentData = null, kenaliSyncedForEmail = null;
         let cachedAdminUsers = [], currentInspectEmail = null, unsubStudent = null, unsubAdmin = null;
+        let currentExploreFilter = 'semua';
+        let currentArticleFilter = 'semua';
+        let tempChoices = { minat: [], aktivitas: [], kekuatan: [] };
+
+        const minatOptions = [
+            { label: 'Teknologi & komputer', domain: 'teknologi' },
+            { label: 'Seni & desain', domain: 'kreatif' },
+            { label: 'Kesehatan & merawat orang', domain: 'kesehatan' },
+            { label: 'Pendidikan & mengajar', domain: 'pendidikan' },
+            { label: 'Bisnis & berjualan', domain: 'bisnis' },
+            { label: 'Lingkungan & alam', domain: 'pertanian' },
+            { label: 'Hukum & isu sosial', domain: 'hukum' },
+            { label: 'Olahraga & kebugaran', domain: 'olahraga' },
+            { label: 'Menulis & media', domain: 'media' },
+            { label: 'Sains & riset', domain: 'sains' },
+            { label: 'Kuliner', domain: 'kuliner' },
+            { label: 'Teknik & mesin', domain: 'teknik' }
+        ];
+
+        const aktivitasOptions = [
+            'Memecahkan masalah', 'Bekerja dalam tim', 'Membuat konten atau karya',
+            'Membantu orang lain', 'Mengatur acara atau organisasi', 'Membaca & meneliti',
+            'Praktik langsung', 'Berbicara di depan umum', 'Menghitung & menganalisis',
+            'Menjelajahi hal baru'
+        ];
+
+        const kekuatanOptions = [
+            'Teliti', 'Sabar', 'Kreatif', 'Mudah berkomunikasi', 'Disiplin',
+            'Cepat belajar', 'Pendengar yang baik', 'Berani memimpin', 'Tekun',
+            'Mudah beradaptasi'
+        ];
+
+        const careerDomains = {
+            teknik: {
+                id: 'teknik',
+                label: 'Teknik, Mesin & Rekayasa Industri',
+                keywords: ['teknik', 'mesin', 'otomotif', 'listrik', 'elektro', 'bangunan', 'sipil', 'konstruksi', 'industri', 'pabrik', 'tambang', 'energi', 'mekatronika', 'las'],
+                majors: ['S1 Teknik Mesin / Otomotif', 'S1 Teknik Elektro', 'S1 Teknik Sipil', 'S1 Teknik Industri', 'D3 / D4 Teknik Mekatronika', 'S1 Teknik Pertambangan & Energi'],
+                advice: 'Ketertarikanmu pada bidang teknik, mesin, dan praktik rekayasa merupakan ciri kuat calon insinyur maupun teknisi ahli. Bidang ini melatih pemecahan masalah teknis, desain sistem, serta penguasaan teknologi industri.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Keteknikan', title: 'S1 Teknik Mesin, Elektro, Sipil, & Teknik Industri', desc: 'Mempelajari perancangan sistem mekanik, kelistrikan, konstruksi infrastruktur, dan manajemen produksi.', points: ['Prospek luas di BUMN energi, manufaktur, otomotif, & konstruksi', 'Mengasah analisis fisika, matematika terapan, & desain CAD', 'Tersedia jalur SNBP, SNBT, dan beasiswa KIP-Kuliah'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'KIP Kuliah', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' }] },
+                    { cat: 'vokasi', catLabel: 'Rekomendasi Vokasi • Politeknik Teknik', title: 'Politeknik D3/D4 Teknik Mesin, Otomotif, & Mekatronika', desc: 'Pendidikan vokasi terapan dengan porsi praktik bengkel dan laboratorium industri hingga 70%.', points: ['Praktik langsung pengoperasian mesin, PLC, & instalasi kelistrikan', 'Sertifikasi kompetensi teknis BNSP & standar K3 industri', 'Jaringan magang langsung ke perusahaan manufaktur'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }, { label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-tek-1', cat: 'eksplorasi', catLabel: 'Pendidikan Teknik', type: 'Artikel & Video • 5 mnt', title: 'Mengenal Jurusan Kuliah Teknik (Mesin, Elektro, Sipil, Industri): Apa yang Dipelajari?', excerpt: 'Panduan memahami perbedaan tiap jurusan teknik serta mata kuliah dasar yang dipelajari di perguruan tinggi.', body: '<p style="margin-bottom:10px;">Jurusan teknik menerapkan ilmu sains dan matematika untuk merancang, membangun, dan mengoptimalkan mesin, kelistrikan, maupun infrastruktur.</p><ul style="padding-left:20px;"><li><strong>Teknik Mesin & Otomotif:</strong> Termodinamika, mekanika fluida, perancangan komponen mesin, dan manufaktur.</li><li><strong>Teknik Elektro:</strong> Rangkaian listrik, sistem kendali otomatis, elektronika, dan energi terbarukan.</li><li><strong>Teknik Sipil:</strong> Struktur bangunan, jalan, jembatan, serta manajemen proyek konstruksi.</li><li><strong>Teknik Industri:</strong> Efisiensi sistem produksi, rantai pasok, dan manajemen mutu.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+teknik+mesin+elektro+sipil+industri+kuliah' },
+                    { id: 'edu-tek-2', cat: 'persiapan', catLabel: 'Persiapan Studi Teknik', type: 'Panduan Studi • 4 mnt', title: 'Perbedaan S1 Teknik vs Politeknik Vokasi (D3/D4) Teknik & Persiapan Masuknya', excerpt: 'Memilih jalur sarjana akademik atau politeknik terapan sesuai gaya belajarmu di bidang teknik.', body: '<ul style="padding-left:20px;"><li><strong>S1 Teknik:</strong> Lebih mendalam pada teori perancangan, riset rekayasa, dan pengembangan sistem (4 tahun).</li><li><strong>Politeknik Vokasi (D3/D4):</strong> Dominan praktik bengkel, pengoperasian mesin industri, dan langsung dibekali sertifikat keahlian.</li><li><strong>Persiapan SMA:</strong> Perkuat konsep dasar Matematika, Fisika, serta biasakan membaca gambar teknik sederhana.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=perbedaan+kuliah+s1+teknik+dan+politeknik+vokasi+teknik' }
+                ]
+            },
+            kesehatan: {
+                id: 'kesehatan',
+                label: 'Kesehatan & Medis',
+                keywords: ['kesehatan', 'medis', 'dokter', 'kedokteran', 'perawat', 'keperawatan', 'bidan', 'kebidanan', 'farmasi', 'obat', 'gizi', 'rumah sakit', 'klinik', 'biologi', 'pasien', 'merawat'],
+                majors: ['S1 / D3 Farmasi', 'S1 Ilmu Gizi', 'S1 / D3 Keperawatan', 'S1 Kesehatan Masyarakat (Kesmas)', 'S1 / D3 Kebidanan', 'S1 Pendidikan Dokter', 'D4 Teknologi Laboratorium Medis'],
+                advice: 'Ketertarikanmu pada dunia kesehatan dan kepedulian merawat sesama sangat selaras dengan rumpun ilmu kesehatan dan medis. Bidang ini membutuhkan ketelitian, empati, serta komitmen belajar berkelanjutan.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Kesehatan', title: 'Sarjana Kesehatan (Farmasi, Ilmu Gizi, Kesmas, Kedokteran)', desc: 'Jalur akademik sarjana melalui seleksi SNBP, SNBT, atau jalur mandiri PTN/PTS terakreditasi LAM-PTKes.', points: ['Fokus pada ilmu obat, nutrisi klinis, epidemiologi, & pelayanan medis', 'Tersedia dukungan KIP-Kuliah & beasiswa kesehatan', 'Prospek kerja: Rumah Sakit, Puskesmas, BPOM, Industri Farmasi'], links: [{ label: 'Kementerian Kesehatan RI', url: 'https://www.kemkes.go.id/' }, { label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }] },
+                    { cat: 'vokasi', catLabel: 'Rekomendasi Vokasi • Poltekkes', title: 'Politeknik Kesehatan Kemenkes (D3 / D4 Keperawatan, Kebidanan, Analis)', desc: 'Pendidikan vokasi kesehatan di bawah Kemenkes RI yang menekankan praktik klinik dan uji kompetensi profesi.', points: ['Proporsi praktik laboratorium & rumah sakit sangat besar', 'Seleksi Sipenmaru Bersama Poltekkes se-Indonesia', 'Lulusan dibekali Surat Tanda Registrasi (STR) tenaga kesehatan'], links: [{ label: 'Sipenmaru Poltekkes Kemenkes', url: 'https://sipenmaru.kemkes.go.id/' }, { label: 'Plataran Sehat Kemenkes', url: 'https://lms.kemkes.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-kes-1', cat: 'eksplorasi', catLabel: 'Pendidikan Kesehatan', type: 'Artikel & Video • 5 mnt', title: 'Mengenal Rumpun Kuliah Kesehatan: Farmasi, Gizi, Keperawatan, & Kesmas', excerpt: 'Memahami fokus perkuliahan dan praktik klinik dari tiap jurusan kesehatan agar tidak salah pilih.', body: '<ul style="padding-left:20px;"><li><strong>Farmasi:</strong> Peracikan obat, kimia medisinal, dan pengawasan mutu sediaan farmasi.</li><li><strong>Ilmu Gizi:</strong> Dietetik klinis, pengaturan nutrisi masyarakat, dan keamanan pangan.</li><li><strong>Keperawatan & Kebidanan:</strong> Asuhan pasien langsung di klinik dan rumah sakit.</li><li><strong>Kesehatan Masyarakat:</strong> Pencegahan penyakit, promosi kesehatan, dan manajemen layanan kesehatan.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+kuliah+kesehatan+farmasi+gizi+keperawatan' },
+                    { id: 'edu-kes-2', cat: 'persiapan', catLabel: 'Persiapan Studi Kesehatan', type: 'Panduan Seleksi • 4 mnt', title: 'Jalur Masuk PTN Kesehatan & Sipenmaru Poltekkes Kemenkes', excerpt: 'Informasi syarat tes kesehatan, mata pelajaran pendukung, dan tahapan seleksi pendidikan tenaga kesehatan.', body: '<p>Selain jalur SNBP dan SNBT di PTN, siswa yang berminat pada pendidikan terapan kesehatan dapat mendaftar seleksi <strong>Sipenmaru Poltekkes Kemenkes</strong> yang tersebar di seluruh provinsi dengan tahapan CBT dan uji kesehatan.</p>', videoUrl: 'https://www.youtube.com/results?search_query=panduan+masuk+poltekkes+kemenkes+dan+jurusan+kesehatan' }
+                ]
+            },
+            teknologi: {
+                id: 'teknologi',
+                label: 'Teknologi Informasi & Komputer',
+                keywords: ['komputer', 'it', 'informatika', 'coding', 'program', 'aplikasi', 'web', 'software', 'data', 'ai', 'jaringan', 'teknologi', 'sistem informasi'],
+                majors: ['S1 Teknik Informatika / Ilmu Komputer', 'S1 Sistem Informasi', 'D3 / D4 Manajemen Informatika', 'S1 Sains Data (Data Science)', 'D4 Teknik Komputer & Jaringan'],
+                advice: 'Minatmu pada teknologi, komputer, dan pemecahan masalah logis sangat cocok untuk rumpun Informatika dan Sistem Informasi. Keterampilan membangun proyek aplikasi akan menjadi nilai tambah besar.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Teknologi', title: 'S1 Teknik Informatika, Sistem Informasi, & Sains Data', desc: 'Mempelajari rekayasa perangkat lunak, kecerdasan buatan, analisis data, dan sistem informasi bisnis.', points: ['Peluang karier luas di perusahaan teknologi, perbankan, & BUMN', 'Dapat membangun portofolio aplikasi sejak bangku kuliah', 'Tersedia jalur SNBP, SNBT, dan Mandiri'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Digitalent Komdigi', url: 'https://digitalent.komdigi.go.id/' }] },
+                    { cat: 'vokasi', catLabel: 'Rekomendasi Vokasi • IT Terapan', title: 'Politeknik Vokasi D3/D4 Manajemen Informatika & Jaringan', desc: 'Pendidikan terapan yang fokus pada pembuatan web, aplikasi mobile, basis data, dan jaringan komputer.', points: ['Praktik pemrograman intensif (60–70% praktik)', 'Program magang industri & sertifikasi kompetensi BNSP', 'Siap kerja sebagai Web Developer atau IT Support'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }, { label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-it-1', cat: 'eksplorasi', catLabel: 'Pendidikan IT & Komputer', type: 'Artikel & Video • 5 mnt', title: 'Perbedaan Jurusan Teknik Informatika, Sistem Informasi, & Manajemen Informatika', excerpt: 'Pahami fokus kuliah masing-masing jurusan komputer sebelum menentukan pilihan studi lanjut.', body: '<ul style="padding-left:20px;"><li><strong>Teknik Informatika / Ilmu Komputer:</strong> Mendalami algoritma, pemrograman mendalam, kecerdasan buatan, dan arsitektur sistem.</li><li><strong>Sistem Informasi:</strong> Menggabungkan teknologi komputer dengan manajemen proses bisnis perusahaan.</li><li><strong>Manajemen Informatika (D3/D4):</strong> Fokus praktik pengembangan web, aplikasi, dan pengelolaan database siap kerja.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=perbedaan+teknik+informatika+sistem+informasi+manajemen+informatika' },
+                    { id: 'edu-it-2', cat: 'persiapan', catLabel: 'Persiapan Studi IT', type: 'Panduan Belajar • 4 mnt', title: 'Bekal Dasar Sebelum Masuk Kuliah Komputer & Pelatihan Digital Gratis', excerpt: 'Langkah awal belajar logika pemrograman dan memanfaatkan program pelatihan resmi pemerintah.', body: '<p>Kamu tidak harus mahir coding sebelum kuliah, cukup latih logika pemecahan masalah, bahasa Inggris teknis dasar, dan ikuti pelatihan dasar gratis seperti <strong>Digital Talent Scholarship Komdigi</strong>.</p>', videoUrl: 'https://www.youtube.com/results?search_query=persiapan+masuk+jurusan+teknik+informatika+untuk+pemula' }
+                ]
+            },
+            kreatif: {
+                id: 'kreatif',
+                label: 'Seni, Desain & Media Kreatif',
+                keywords: ['desain', 'design', 'gambar', 'seni', 'visual', 'grafis', 'video', 'editing', 'animasi', 'foto', 'arsitektur', 'ilustrasi', 'karya'],
+                majors: ['S1 Desain Komunikasi Visual (DKV)', 'S1 / D4 Animasi & Multimedia', 'S1 Arsitektur / Desain Interior', 'D3 / D4 Desain Grafis', 'S1 Film & Televisi'],
+                advice: 'Kepekaan visual dan ketertarikanmu pada seni & desain merupakan modal utama di industri kreatif. Mulailah merapikan karya terbaikmu dalam bentuk portofolio digital.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Desain & Seni', title: 'S1 Desain Komunikasi Visual (DKV), Arsitektur, & Desain Produk', desc: 'Mengasah kemampuan perancangan visual, branding, ilustrasi, serta desain ruang dan produk.', points: ['Seleksi SNBP/SNBT bidang seni & desain menyertakan portofolio karya', 'Prospek: Graphic Designer, UI/UX Designer, Illustrator, Arsitek', 'Mendukung karier agensi kreatif maupun studio mandiri'], links: [{ label: 'Portal SNPMB (Info Portofolio)', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Kemenparekraf RI', url: 'https://kemenparekraf.go.id/' }] },
+                    { cat: 'vokasi', catLabel: 'Rekomendasi Vokasi • Multimedia', title: 'Vokasi D3/D4 Desain Grafis, Animasi, & Produksi Media', desc: 'Jalur terapan penguasaan perangkat lunak desain, video editing, fotografi, dan produksi konten.', points: ['Lulus dengan portofolio proyek komersial nyata', 'Sertifikasi keahlian desain & multimedia BNSP', 'Pelatihan kreatif gratis tersedia di Skillhub Kemnaker'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }, { label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-dkv-1', cat: 'eksplorasi', catLabel: 'Pendidikan Seni & Desain', type: 'Artikel & Video • 5 mnt', title: 'Mengenal Jurusan DKV, Desain Grafis, Animasi, & Arsitektur di Perguruan Tinggi', excerpt: 'Seperti apa aktivitas kuliah di jurusan desain dan bagaimana menyiapkan portofolio seleksinya?', body: '<p>Perkuliahan di jurusan desain lebih banyak berbasis tugas proyek studio seperti pembuatan identitas visual, ilustrasi, fotografi, desain antarmuka aplikasi, hingga produksi video animasi.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+dkv+desain+komunikasi+visual+dan+portofolio' },
+                    { id: 'edu-dkv-2', cat: 'persiapan', catLabel: 'Portofolio Pendidikan Desain', type: 'Panduan Portofolio • 4 mnt', title: 'Cara Menyusun Portofolio Seni & Desain untuk Seleksi Masuk Kuliah', excerpt: 'Tips memilih karya gambar manual maupun desain digital terbaik untuk pendaftaran jalur seni/desain.', body: '<p>Kumpulkan 5–10 karya terbaikmu yang menunjukkan orisinalitas ide, komposisi warna, dan kemampuan menggambar atau mengolah visual, lalu simpan rapi dalam folder Google Drive.</p>', videoUrl: 'https://www.youtube.com/results?search_query=cara+membuat+portofolio+snbp+snbt+jurusan+dkv+seni' }
+                ]
+            },
+            pendidikan: {
+                id: 'pendidikan',
+                label: 'Pendidikan & Pengajaran',
+                keywords: ['pendidikan', 'mengajar', 'guru', 'pgsd', 'paud', 'bimbingan', 'konseling', 'edukasi', 'sekolah', 'tutor'],
+                majors: ['S1 Pendidikan Guru Sekolah Dasar (PGSD)', 'S1 Bimbingan dan Konseling (BK)', 'S1 Pendidikan Bahasa Inggris / Matematika / IPA', 'S1 Teknologi Pendidikan', 'S1 Pendidikan Luar Biasa (PLB)'],
+                advice: 'Semangatmu dalam berbagi ilmu, membimbing teman, dan dunia pendidikan sangat cocok untuk menjadi pendidik, konselor sekolah, maupun pengembang media pembelajaran.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Kependidikan', title: 'S1 PGSD, Bimbingan dan Konseling, & Pendidikan Bidang Studi', desc: 'Program sarjana kependidikan di LPTK/Universitas untuk mencetak pendidik profesional.', points: ['Mempelajari psikologi perkembangan peserta didik & metode mengajar', 'Berlanjut ke Pendidikan Profesi Guru (PPG) untuk sertifikasi pendidik', 'Peluang karier di sekolah negeri/swasta maupun lembaga edukasi'], links: [{ label: 'Kemendikdasmen RI', url: 'https://www.kemendikdasmen.go.id/' }, { label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-pdd-1', cat: 'eksplorasi', catLabel: 'Pendidikan & Keguruan', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Jurusan Kependidikan (PGSD, BK, Teknologi Pendidikan) & Jalur PPG', excerpt: 'Gambaran kuliah di Fakultas Keguruan dan Ilmu Pendidikan serta jenjang sertifikasi guru profesional.', body: '<p>Mahasiswa jurusan kependidikan dibekali ilmu pedagogik, psikologi belajar, perancangan media ajar digital, serta praktik mengajar langsung di sekolah melalui program magang kependidikan.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+keguruan+pgsd+dan+bimbingan+konseling' }
+                ]
+            },
+            bisnis: {
+                id: 'bisnis',
+                label: 'Bisnis, Ekonomi & Kewirausahaan',
+                keywords: ['bisnis', 'usaha', 'jualan', 'wirausaha', 'umkm', 'ekonomi', 'akuntansi', 'keuangan', 'manajemen', 'pemasaran'],
+                majors: ['S1 Manajemen Bisnis', 'S1 Akuntansi', 'S1 Bisnis Digital', 'D3 / D4 Administrasi Bisnis', 'S1 Ekonomi Pembangunan'],
+                advice: 'Minatmu pada bisnis, pengelolaan keuangan, dan berjualan sangat selaras dengan jurusan Manajemen, Akuntansi, maupun Bisnis Digital.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Ekonomi & Bisnis', title: 'S1 Manajemen, Akuntansi, & Bisnis Digital', desc: 'Mempelajari strategi pemasaran, pengelolaan keuangan perusahaan, kewirausahaan, dan e-commerce.', points: ['Dibutuhkan di hampir semua sektor perusahaan & instansi', 'Kombinasi analisis data pasar dan kepemimpinan tim', 'Tersedia jalur SNBP, SNBT, dan beasiswa KIP-Kuliah'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Kementerian UMKM', url: 'https://kemenkopukm.go.id/' }] },
+                    { cat: 'wirausaha', catLabel: 'Rekomendasi Wirausaha • UMKM', title: 'Merintis Usaha Mandiri & Legalitas UMKM Pemula', desc: 'Memulai usaha produk/jasa terukur dengan pencatatan kas rapi dan pemasaran digital.', points: ['Uji coba pasar dari skala kecil sebelum menambah modal', 'Penerbitan Nomor Induk Berusaha (NIB) gratis di portal OSS', 'Akses pembinaan kewirausahaan dari Kementerian UMKM'], links: [{ label: 'Perizinan OSS NIB', url: 'https://oss.go.id/' }, { label: 'Sikapi Uangmu OJK', url: 'https://sikapiuangmu.ojk.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-bis-1', cat: 'eksplorasi', catLabel: 'Pendidikan Ekonomi & Bisnis', type: 'Artikel & Video • 4 mnt', title: 'Memilih Jurusan Manajemen, Akuntansi, atau Bisnis Digital: Mana yang Cocok?', excerpt: 'Mengenal perbedaan fokus studi di rumpun ekonomi dan bisnis untuk calon wirausaha maupun profesional.', body: '<ul style="padding-left:20px;"><li><strong>Manajemen:</strong> Fokus pada pemasaran, SDM, keuangan, dan strategi operasional bisnis.</li><li><strong>Akuntansi:</strong> Fokus pada pencatatan keuangan, audit, dan perpajakan perusahaan.</li><li><strong>Bisnis Digital:</strong> Menggabungkan strategi bisnis dengan e-commerce, digital marketing, dan analisis data.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=perbedaan+jurusan+manajemen+akuntansi+dan+bisnis+digital' }
+                ]
+            },
+            pertanian: {
+                id: 'pertanian',
+                label: 'Lingkungan, Pertanian & Kelautan',
+                keywords: ['lingkungan', 'alam', 'pertanian', 'tanaman', 'kebun', 'hewan', 'peternakan', 'perikanan', 'kelautan', 'kehutanan', 'pangan'],
+                majors: ['S1 Teknik Lingkungan', 'S1 Agroteknologi / Agribisnis', 'S1 Kehutanan', 'S1 Ilmu Kelautan & Perikanan', 'S1 Kedokteran Hewan / Peternakan', 'S1 Teknologi Pangan'],
+                advice: 'Kepedulianmu pada lingkungan, alam, dan keberlanjutan hayati sangat relevan dengan jurusan Teknik Lingkungan, Pertanian Modern, Kehutanan, maupun Kelautan.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Lingkungan & Agro', title: 'S1 Teknik Lingkungan, Agroteknologi, Kehutanan, & Kelautan', desc: 'Mempelajari pengelolaan lingkungan berkelanjutan, teknologi pangan, budidaya modern, dan konservasi alam.', points: ['Sektor strategis ketahanan pangan dan pelestarian lingkungan hidup', 'Prospek di instansi lingkungan, industri pangan, & agribisnis', 'Tersedia jalur SNBP, SNBT, dan Politeknik Pertanian'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Kementerian Pertanian RI', url: 'https://www.pertanian.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-env-1', cat: 'eksplorasi', catLabel: 'Pendidikan Lingkungan & Agro', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Jurusan Teknik Lingkungan, Kehutanan, & Teknologi Pangan', excerpt: 'Peran lulusan bidang lingkungan dan pertanian modern dalam menjaga kelestarian alam dan ketahanan pangan.', body: '<p>Jurusan Teknik Lingkungan dan rumpun ilmu hayati menggabungkan sains dengan solusi nyata untuk pengelolaan limbah, konservasi ekosistem, serta inovasi teknologi pangan berkelanjutan.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+teknik+lingkungan+agroteknologi+teknologi+pangan' }
+                ]
+            },
+            hukum: {
+                id: 'hukum',
+                label: 'Hukum, Sosial & Pemerintahan',
+                keywords: ['hukum', 'isu sosial', 'sosial', 'masyarakat', 'pemerintahan', 'politik', 'kedinasan', 'negara', 'advokasi'],
+                majors: ['S1 Ilmu Hukum', 'S1 Ilmu Pemerintahan / Administrasi Publik', 'S1 Hubungan Internasional', 'S1 Sosiologi / Kesejahteraan Sosial', 'Sekolah Kedinasan (IPDN, PKN STAN, Poltekip)'],
+                advice: 'Ketertarikanmu pada hukum, keadilan, dan isu sosial masyarakat sangat cocok untuk Ilmu Hukum, Hubungan Internasional, Administrasi Publik, maupun Sekolah Kedinasan.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Hukum & Sosial', title: 'S1 Ilmu Hukum, Administrasi Publik, & Hubungan Internasional', desc: 'Mempelajari perundang-undangan, kebijakan publik, diplomasi, dan pemberdayaan masyarakat.', points: ['Prospek: Advokat, Legal Corporate, Notaris, Diplomat, ASN', 'Melatih analisis kritis, riset regulasi, dan komunikasi publik', 'Tersedia di berbagai PTN dan PTS unggulan'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Dikdin BKN (Kedinasan)', url: 'https://dikdin.bkn.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-hkm-1', cat: 'eksplorasi', catLabel: 'Pendidikan Hukum & Sosial', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Kuliah Ilmu Hukum, Ilmu Pemerintahan, & Hubungan Internasional', excerpt: 'Gambaran perkuliahan, keterampilan analisis kasus, dan prospek profesi di bidang hukum serta kebijakan publik.', body: '<p>Mahasiswa Ilmu Hukum dan Ilmu Sosial dilatih memahami aturan hukum, menganalisis permasalahan sosial secara objektif, serta menyusun argumentasi yang logis dan berintegritas.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+ilmu+hukum+dan+hubungan+internasional+kuliah' }
+                ]
+            },
+            olahraga: {
+                id: 'olahraga',
+                label: 'Olahraga, Kebugaran & Fisioterapi',
+                keywords: ['olahraga', 'kebugaran', 'fisik', 'atlet', 'pelatih', 'kesehatan olahraga', 'fisioterapi', 'sport'],
+                majors: ['S1 Ilmu Keolahragaan', 'S1 Pendidikan Jasmani, Kesehatan & Rekreasi (PJKR)', 'D3 / D4 Fisioterapi', 'S1 Pendidikan Kepelatihan Olahraga'],
+                advice: 'Semangatmu di bidang olahraga dan kebugaran fisik dapat dikembangkan secara akademik melalui Ilmu Keolahragaan, Pendidikan Jasmani, maupun Fisioterapi.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi • Keolahragaan & Terapi', title: 'S1 Ilmu Keolahragaan, PJKR, & D4 Fisioterapi', desc: 'Mempelajari anatomi gerak manusia, kebugaran jasmani, kepelatihan olahraga, serta rehabilitasi fisik.', points: ['Seleksi SNBP/SNBT bidang olahraga menyertakan portofolio keterampilan fisik', 'Prospek: Fisioterapis, Pelatih Fisik, Guru PJOK, Pengelola Sport Center', 'Tersedia di Fakultas Ilmu Keolahragaan PTN'], links: [{ label: 'Portal SNPMB (Portofolio Olahraga)', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Kemenpora RI', url: 'https://www.kemenpora.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-olr-1', cat: 'eksplorasi', catLabel: 'Pendidikan Olahraga', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Jurusan Ilmu Keolahragaan, PJKR, & Fisioterapi di Perguruan Tinggi', excerpt: 'Peluang kuliah dan karier profesional di bidang kebugaran, kepelatihan, serta terapi pemulihan fisik.', body: '<p>Ilmu Keolahragaan dan Fisioterapi mempelajari fisiologi tubuh manusia, nutrisi atlet, pencegahan cedera, dan program latihan kebugaran berbasis sains.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+ilmu+keolahragaan+pjkr+dan+fisioterapi' }
+                ]
+            },
+            media: {
+                id: 'media',
+                label: 'Komunikasi, Menulis & Media',
+                keywords: ['menulis', 'media', 'jurnalistik', 'berita', 'komunikasi', 'penyiaran', 'broadcasting', 'sastra', 'humas', 'public relations'],
+                majors: ['S1 Ilmu Komunikasi', 'S1 Jurnalistik', 'S1 Sastra Indonesia / Sastra Inggris', 'D3 / D4 Penyiaran & Produksi Media', 'S1 Hubungan Masyarakat (Public Relations)'],
+                advice: 'Ketertarikanmu pada dunia tulis-menulis, komunikasi, dan media sangat selaras dengan jurusan Ilmu Komunikasi, Jurnalistik, maupun Sastra.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Komunikasi & Media', title: 'S1 Ilmu Komunikasi, Jurnalistik, & Sastra', desc: 'Mempelajari penulisan kreatif, jurnalistik digital, hubungan masyarakat (PR), dan produksi konten media.', points: ['Prospek: Content Strategist, Jurnalis, Public Relations, Copywriter', 'Mengasah kemampuan riset, wawancara, dan komunikasi publik', 'Tersedia jalur SNBP, SNBT, dan Mandiri'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'Digitalent Komdigi', url: 'https://digitalent.komdigi.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-med-1', cat: 'eksplorasi', catLabel: 'Pendidikan Komunikasi & Media', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Jurusan Ilmu Komunikasi, Jurnalistik, & Sastra di Dunia Kuliah', excerpt: 'Eksplorasi konsentrasi studi media, penulisan, penyiaran, dan kehumasan.', body: '<p>Jurusan Ilmu Komunikasi melatih mahasiswa menyampaikan pesan secara efektif melalui tulisan, media digital, penyiaran, serta strategi komunikasi korporat.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+ilmu+komunikasi+dan+jurnalistik+kuliah' }
+                ]
+            },
+            sains: {
+                id: 'sains',
+                label: 'Sains, MIPA & Riset Laboratorium',
+                keywords: ['sains', 'riset', 'penelitian', 'laboratorium', 'kimia', 'fisika', 'biologi', 'matematika', 'statistika', 'mipa', 'eksperimen'],
+                majors: ['S1 Kimia / Biologi / Fisika', 'S1 Matematika / Statistika', 'S1 Bioteknologi', 'D3 / D4 Analis Kimia / Laboratorium', 'S1 Farmasi'],
+                advice: 'Rasa ingin tahumu dalam meneliti, bereksperimen, dan menganalisis data ilmiah sangat cocok untuk Fakultas MIPA, Statistika, Bioteknologi, maupun Analis Laboratorium.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Rekomendasi Studi S1 • Sains & Riset', title: 'S1 Kimia, Biologi, Fisika, Matematika, & Statistika', desc: 'Mempelajari riset ilmiah, analisis laboratorium, pemodelan data statistik, dan bioteknologi.', points: ['Prospek: Peneliti BRIN, Analis Laboratorium Industri, Data Analyst, Quality Control', 'Mendukung peluang beasiswa riset dan studi lanjut', 'Tersedia di berbagai PTN unggulan'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'BRIN RI', url: 'https://www.brin.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-sci-1', cat: 'eksplorasi', catLabel: 'Pendidikan Sains & MIPA', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Jurusan Sains (Kimia, Biologi, Fisika, Statistika) & Prospek Risetnya', excerpt: 'Bagaimana lulusan MIPA berkarier di laboratorium industri, pengolahan data, dan lembaga penelitian.', body: '<p>Lulusan bidang sains dan statistika sangat dibutuhkan untuk pengujian mutu produk industri, pengembangan bioteknologi, dan analisis data berbasis riset.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+mipa+kimia+biologi+statistika+kuliah' }
+                ]
+            },
+            kuliner: {
+                id: 'kuliner',
+                label: 'Kuliner, Tata Boga & Perhotelan',
+                keywords: ['kuliner', 'masak', 'memasak', 'tata boga', 'kue', 'roti', 'kafe', 'hotel', 'perhotelan', 'wisata'],
+                majors: ['D3 / D4 Seni Kuliner & Tata Boga', 'D3 / D4 Manajemen Perhotelan', 'S1 Teknologi Pangan', 'S1 / D4 Pariwisata', 'Wirausaha Kuliner'],
+                advice: 'Ketertarikanmu di bidang kuliner dan pengolahan makanan dapat dikembangkan lewat pendidikan vokasi Tata Boga/Perhotelan, Teknologi Pangan, maupun wirausaha kuliner.',
+                pathways: [
+                    { cat: 'vokasi', catLabel: 'Rekomendasi Vokasi • Poltekpar & Boga', title: 'Politeknik Pariwisata (D3/D4 Seni Kuliner, Tata Boga, & Perhotelan)', desc: 'Pendidikan tinggi terapan di bawah Kemenparekraf dengan standar industri perhotelan dan kuliner.', points: ['Praktik dapur profesional, pastry, barista, & manajemen hotel', 'Program magang di hotel berbintang dalam dan luar negeri', 'Seleksi bersama melalui SBM Poltekpar'], links: [{ label: 'SBM Poltekpar Kemenparekraf', url: 'https://sbmpoltekpar.kemenparekraf.go.id/' }, { label: 'Perizinan OSS UMKM', url: 'https://oss.go.id/' }] }
+                ],
+                eduMedia: [
+                    { id: 'edu-kul-1', cat: 'eksplorasi', catLabel: 'Pendidikan Kuliner & Boga', type: 'Artikel & Video • 4 mnt', title: 'Mengenal Kuliah Tata Boga, Seni Kuliner, & Teknologi Pangan', excerpt: 'Perbedaan fokus belajar antara seni kuliner terapan dan ilmu teknologi pengolahan pangan.', body: '<p>Jurusan Seni Kuliner/Tata Boga berfokus pada teknik memasak, pastry, keamanan dapur, dan manajemen restoran, sedangkan Teknologi Pangan mempelajari pengawetan dan inovasi produk makanan skala industri.</p>', videoUrl: 'https://www.youtube.com/results?search_query=mengenal+jurusan+tata+boga+seni+kuliner+dan+teknologi+pangan' }
+                ]
+            },
+            umum: {
+                id: 'umum',
+                label: 'Eksplorasi Lintas Bidang',
+                keywords: [],
+                majors: ['S1 Manajemen / Bisnis Digital', 'D3 / D4 Vokasi Terapan Politeknik', 'S1 Ilmu Komunikasi', 'S1 Sistem Informasi', 'S1 Psikologi / Pendidikan'],
+                advice: 'Kamu memiliki potensi fleksibel yang bisa dikembangkan ke berbagai jalur! Silakan pilih bidang minat di atas untuk melihat saran jurusan dan materi edukasi yang paling spesifik.',
+                pathways: [
+                    { cat: 'studi', catLabel: 'Studi Lanjut • S1', title: 'Perguruan Tinggi Negeri & Swasta (S1)', desc: 'Jalur akademik sarjana melalui seleksi SNBP, SNBT, atau jalur mandiri.', points: ['Durasi rata-rata 4 tahun', 'Tersedia KIP-Kuliah & berbagai beasiswa', 'Penguatan teori & profesi akademik'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'KIP Kuliah', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' }] },
+                    { cat: 'vokasi', catLabel: 'Vokasi & Pelatihan • D3/D4', title: 'Pendidikan Vokasi Politeknik (D3 / D4) & BLK', desc: 'Pendidikan tinggi terapan dan pelatihan kompetensi siap kerja.', points: ['Proporsi praktik 60–70% dengan sertifikat keahlian', 'Jaringan magang langsung ke industri', 'Pelatihan singkat bersertifikat BNSP dari Kemnaker'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }, { label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] }
+                ],
+                eduMedia: []
+            }
+        };
+
+        const generalExploreData = [
+            { cat: 'studi', catLabel: 'Studi Lanjut', title: 'Perguruan Tinggi Negeri & Swasta (S1)', desc: 'Jalur akademik sarjana melalui seleksi SNBP, SNBT, atau jalur mandiri.', points: ['Durasi rata-rata 4 tahun', 'Tersedia KIP-Kuliah & berbagai beasiswa', 'Penguatan teori & profesi akademik'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'KIP Kuliah', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' }] },
+            { cat: 'studi', catLabel: 'Studi Lanjut', title: 'Sekolah Kedinasan', desc: 'Perguruan tinggi di bawah kementerian/lembaga pemerintah dengan ikatan dinas.', points: ['Seleksi SKD & tes khusus instansi', 'Perlu persiapan fisik, akademik & berkas sejak dini', 'Biaya pendidikan disubsidi negara'], links: [{ label: 'Dikdin BKN', url: 'https://dikdin.bkn.go.id/' }] },
+            { cat: 'vokasi', catLabel: 'Vokasi & Pelatihan', title: 'Pendidikan Vokasi Politeknik (D3 / D4)', desc: 'Pendidikan tinggi yang mengutamakan praktik terapan dan sertifikasi keahlian industri.', points: ['Proporsi praktik sekitar 60–70%', 'Masa studi 3 tahun (D3) atau 4 tahun (D4)', 'Jaringan magang langsung ke industri'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }] },
+            { cat: 'vokasi', catLabel: 'Vokasi & Pelatihan', title: 'Balai Latihan Kerja (BLK) & Sertifikasi', desc: 'Pelatihan kompetensi singkat dari pemerintah/lembaga resmi untuk keahlian spesifik.', points: ['Durasi 1–6 bulan + sertifikat BNSP', 'Bidang: desain, IT, teknisi, tata boga, administrasi', 'Banyak program gratis dari Kemnaker'], links: [{ label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] },
+            { cat: 'kerja', catLabel: 'Pekerjaan', title: 'Memasuki Dunia Kerja & Magang Lulusan SMA', desc: 'Jalur langsung bekerja atau pemagangan industri untuk membangun pengalaman mandiri.', points: ['Siapkan CV 1 halaman & portofolio skill', 'Selalu cek keaslian lowongan resmi', 'Tetap bisa lanjut kuliah kelas karyawan'], links: [{ label: 'SIAPkerja', url: 'https://siapkerja.kemnaker.go.id/' }, { label: 'Karirhub', url: 'https://karirhub.kemnaker.go.id/' }] },
+            { cat: 'wirausaha', catLabel: 'Wirausaha', title: 'Merintis Usaha Mandiri & UMKM Pemula', desc: 'Membangun usaha barang/jasa skala kecil sesuai kebutuhan lingkungan sekitar.', points: ['Uji coba produk dengan modal terukur', 'Pelajari pencatatan kas & legalitas NIB', 'Ikuti komunitas inkubasi wirausaha'], links: [{ label: 'Kementerian UMKM', url: 'https://kemenkopukm.go.id/' }, { label: 'Perizinan OSS', url: 'https://oss.go.id/' }] }
+        ];
+
+        const baseArticlesData = [
+            { id: 'art1', cat: 'eksplorasi', catLabel: 'Eksplorasi Karier', type: 'Artikel • 4 mnt', title: 'Tidak Harus Langsung Yakin: Memahami Eksplorasi Karier di Kelas XII', excerpt: 'Merasa ragu menjelang lulus adalah hal normal. Begini cara memetakan minat tanpa memberi label diri.', body: '<p style="margin-bottom:10px;">Banyak siswa kelas XII merasa tertekan karena menganggap pilihan setelah lulus harus 100% pasti. Padahal, perkembangan karier adalah proses belajar bertahap.</p><ul style="padding-left:20px;"><li>Pisahkan antara minat pribadi dan sekadar ikut tren teman.</li><li>Amati aktivitas yang membuatmu antusias tanpa merasa terpaksa.</li><li>Cari fakta nyata sebelum menolak atau memilih suatu jalur.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=cara+menentukan+jurusan+kuliah+dan+karier+kelas+12+bk' },
+            { id: 'art2', cat: 'sumber', catLabel: 'Sumber Informasi', type: 'Panduan • 3 mnt', title: 'Cara Memeriksa Sumber Resmi Seleksi Kuliah, Beasiswa, & Lowongan Kerja', excerpt: 'Hindari berita hoaks dengan membiasakan cek domain resmi pemerintah dan institusi.', body: '<ul style="padding-left:20px;"><li>Pastikan situs resmi berakhiran <strong>.go.id</strong> atau <strong>.ac.id</strong>.</li><li>Catat tenggat resmi di menu <strong>Bandingkan Pilihan</strong>.</li><li>Waspadai lowongan kerja yang meminta transfer uang di awal.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=panduan+snpmb+kip+kuliah+resmi' },
+            { id: 'art3', cat: 'persiapan', catLabel: 'Persiapan Studi & Kerja', type: 'Artikel & Video • 5 mnt', title: 'Menyiapkan CV Pemula, Portofolio, & Mental Wawancara Lulusan SMA', excerpt: 'Pengalaman OSIS, ekskul, dan proyek sekolah adalah modal berharga untuk CV pemula.', body: '<ul style="padding-left:20px;"><li><strong>CV 1 Halaman:</strong> Tulis kontak rapi, pendidikan, kegiatan sekolah, dan skill nyata.</li><li><strong>Portofolio:</strong> Simpan 3–5 karya terbaik di Google Drive.</li><li><strong>Latihan Bicara:</strong> Latih perkenalan 60 detik bersama Guru BK.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=cara+membuat+cv+lulusan+sma+tanpa+pengalaman' },
+            { id: 'art4', cat: 'keputusan', catLabel: 'Pengambilan Keputusan', type: 'Artikel • 4 mnt', title: 'Menimbang Pilihan Secara Realistis & Berdiskusi dengan Orang Tua', excerpt: 'Cara menjembatani impian pribadi, kondisi biaya keluarga, dan rencana cadangan (Plan B).', body: '<p>Tunjukkan hasil tabel di menu <strong>Bandingkan Pilihan</strong> saat berdiskusi dengan orang tua—mereka akan lebih percaya ketika melihat kamu sudah riset syarat, biaya, dan rencana cadangannya.</p>', videoUrl: 'https://www.youtube.com/results?search_query=tips+diskusi+pilihan+karier+dengan+orang+tua' }
+        ];
+
+        function analyzeKenaliDiri(kd) {
+            if (!kd) return careerDomains.umum;
+            const pickedMinat = Array.isArray(kd.selectedMinat) ? kd.selectedMinat : [];
+            if (pickedMinat.length > 0) {
+                const foundOpt = minatOptions.find(o => o.label === pickedMinat[0]);
+                if (foundOpt && careerDomains[foundOpt.domain]) return careerDomains[foundOpt.domain];
+            }
+            if (kd.domainId && careerDomains[kd.domainId]) return careerDomains[kd.domainId];
+
+            const primaryText = `${kd.minat || ''} ${kd.aktivitas || ''}`.toLowerCase();
+            const secondaryText = `${kd.kekuatan || ''} ${kd.kembang || ''}`.toLowerCase();
+            let bestId = 'umum', bestScore = 0;
+
+            Object.values(careerDomains).forEach(dom => {
+                if (dom.id === 'umum') return;
+                let score = 0;
+                dom.keywords.forEach(kw => {
+                    if (primaryText.includes(kw)) score += 3;
+                    if (secondaryText.includes(kw)) score += 1;
+                });
+                if (score > bestScore) { bestScore = score; bestId = dom.id; }
+            });
+            return careerDomains[bestId];
+        }
+
+        function getAllMatchedDomains(kd) {
+            if (!kd) return [careerDomains.umum];
+            const pickedMinat = Array.isArray(kd.selectedMinat) ? kd.selectedMinat : [];
+            const ids = [];
+            pickedMinat.forEach(lbl => {
+                const opt = minatOptions.find(o => o.label === lbl);
+                if (opt && careerDomains[opt.domain] && !ids.includes(opt.domain)) ids.push(opt.domain);
+            });
+            if (!ids.length) {
+                const primary = analyzeKenaliDiri(kd);
+                ids.push(primary.id);
+            }
+            return ids.map(id => careerDomains[id]);
+        }
 
         function formatFirebaseError(err) {
             const code = err?.code || '';
@@ -829,13 +1137,13 @@
 
         const pesanRaka = [
             "Bingung pilih jurusan itu wajar banget! Pelan-pelan kita urai bareng ya!",
-            "Gak perlu sama kayak teman, jalan terbaik adalah yang cocok sama dirimu!",
+            "Pilih minatmu di Kenali Diri, nanti artikel, video, dan saran jurusannya langsung menyesuaikan!",
             "Sudah coba isi Bandingkan Pilihan? Biar makin mantap ngobrol sama orang tua!",
             "Kalau ragu banget, langsung klik Chat WA Guru BK aja ya. Tenang, rahasiamu aman!"
         ];
         const pesanNisa = [
             "\"Satu langkah kecil hari ini sudah sangat berarti!\"",
-            "\"Kuliah, vokasi, kerja, atau usaha — semuanya hebat kalau dijalani serius!\"",
+            "\"Setiap minat punya peluang pendidikan dan karier yang hebat kalau ditekuni!\"",
             "\"Jangan takut salah pilih, rencana selalu bisa ditinjau ulang.\""
         ];
 
@@ -850,22 +1158,6 @@
             const teks = encodeURIComponent(`Halo Ibu/Bapak Guru BK, saya siswa kelas XII dari website Arah Karier${info}. Saya ingin berkonsultasi mengenai rencana karier saya setelah lulus SMA.`);
             window.open(`https://wa.me/${WA_GURU_BK_NUMBER}?text=${teks}`, '_blank', 'noopener,noreferrer');
         }
-
-        const exploreData = [
-            { cat: 'studi', catLabel: 'Studi Lanjut', title: 'Perguruan Tinggi Negeri & Swasta (S1)', desc: 'Jalur akademik sarjana melalui seleksi SNBP, SNBT, atau jalur mandiri.', points: ['Durasi rata-rata 4 tahun', 'Tersedia KIP-Kuliah & berbagai beasiswa', 'Penguatan teori & profesi akademik'], links: [{ label: 'Portal SNPMB', url: 'https://snpmb.bppp.kemdikbud.go.id/' }, { label: 'KIP Kuliah', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' }] },
-            { cat: 'studi', catLabel: 'Studi Lanjut', title: 'Sekolah Kedinasan', desc: 'Perguruan tinggi di bawah kementerian/lembaga pemerintah dengan ikatan dinas.', points: ['Seleksi SKD & tes khusus instansi', 'Perlu persiapan fisik, akademik & berkas sejak dini', 'Biaya pendidikan disubsidi negara'], links: [{ label: 'Dikdin BKN', url: 'https://dikdin.bkn.go.id/' }] },
-            { cat: 'vokasi', catLabel: 'Vokasi & Pelatihan', title: 'Pendidikan Vokasi Politeknik (D3 / D4)', desc: 'Pendidikan tinggi yang mengutamakan praktik terapan dan sertifikasi keahlian industri.', points: ['Proporsi praktik sekitar 60–70%', 'Masa studi 3 tahun (D3) atau 4 tahun (D4)', 'Jaringan magang langsung ke industri'], links: [{ label: 'Ditjen Vokasi', url: 'https://vokasi.kemdikbud.go.id/' }] },
-            { cat: 'vokasi', catLabel: 'Vokasi & Pelatihan', title: 'Balai Latihan Kerja (BLK) & Sertifikasi', desc: 'Pelatihan kompetensi singkat dari pemerintah/lembaga resmi untuk keahlian spesifik.', points: ['Durasi 1–6 bulan + sertifikat BNSP', 'Bidang: desain, IT, teknisi, tata boga, administrasi', 'Banyak program gratis dari Kemnaker'], links: [{ label: 'Skillhub Kemnaker', url: 'https://skillhub.kemnaker.go.id/' }] },
-            { cat: 'kerja', catLabel: 'Pekerjaan', title: 'Memasuki Dunia Kerja & Magang Lulusan SMA', desc: 'Jalur langsung bekerja atau pemagangan industri untuk membangun pengalaman mandiri.', points: ['Siapkan CV 1 halaman & portofolio skill', 'Selalu cek keaslian lowongan resmi', 'Tetap bisa lanjut kuliah kelas karyawan'], links: [{ label: 'SIAPkerja', url: 'https://siapkerja.kemnaker.go.id/' }, { label: 'Karirhub', url: 'https://karirhub.kemnaker.go.id/' }] },
-            { cat: 'wirausaha', catLabel: 'Wirausaha', title: 'Merintis Usaha Mandiri & UMKM Pemula', desc: 'Membangun usaha barang/jasa skala kecil sesuai kebutuhan lingkungan sekitar.', points: ['Uji coba produk dengan modal terukur', 'Pelajari pencatatan kas & legalitas NIB', 'Ikuti komunitas inkubasi wirausaha'], links: [{ label: 'Kementerian UMKM', url: 'https://kemenkopukm.go.id/' }, { label: 'Perizinan OSS', url: 'https://oss.go.id/' }] }
-        ];
-
-        const articlesData = [
-            { id: 'art1', cat: 'eksplorasi', catLabel: 'Eksplorasi Karier', type: 'Artikel • 4 mnt', title: 'Tidak Harus Langsung Yakin: Memahami Eksplorasi Karier di Kelas XII', excerpt: 'Merasa ragu menjelang lulus adalah hal normal. Begini cara memetakan minat tanpa memberi label diri.', body: '<p style="margin-bottom:10px;">Banyak siswa kelas XII merasa tertekan karena menganggap pilihan setelah lulus harus 100% pasti. Padahal, perkembangan karier adalah proses belajar bertahap.</p><ul style="padding-left:20px;"><li>Pisahkan antara minat pribadi dan sekadar ikut tren teman.</li><li>Amati aktivitas yang membuatmu antusias tanpa merasa terpaksa.</li><li>Cari fakta nyata sebelum menolak atau memilih suatu jalur.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=cara+menentukan+jurusan+kuliah+dan+karier+kelas+12+bk' },
-            { id: 'art2', cat: 'sumber', catLabel: 'Sumber Informasi', type: 'Panduan • 3 mnt', title: 'Cara Memeriksa Sumber Resmi Seleksi Kuliah, Beasiswa, & Lowongan Kerja', excerpt: 'Hindari berita hoaks dengan membiasakan cek domain resmi pemerintah dan institusi.', body: '<ul style="padding-left:20px;"><li>Pastikan situs resmi berakhiran <strong>.go.id</strong> atau <strong>.ac.id</strong>.</li><li>Catat tenggat resmi di menu <strong>Bandingkan Pilihan</strong>.</li><li>Waspadai lowongan kerja yang meminta transfer uang di awal.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=panduan+snpmb+kip+kuliah+resmi' },
-            { id: 'art3', cat: 'persiapan', catLabel: 'Persiapan Studi & Kerja', type: 'Artikel & Video • 5 mnt', title: 'Menyiapkan CV Pemula, Portofolio, & Mental Wawancara Lulusan SMA', excerpt: 'Pengalaman OSIS, ekskul, dan proyek sekolah adalah modal berharga untuk CV pemula.', body: '<ul style="padding-left:20px;"><li><strong>CV 1 Halaman:</strong> Tulis kontak rapi, pendidikan, kegiatan sekolah, dan skill nyata.</li><li><strong>Portofolio:</strong> Simpan 3–5 karya terbaik di Google Drive.</li><li><strong>Latihan Bicara:</strong> Latih perkenalan 60 detik bersama Guru BK.</li></ul>', videoUrl: 'https://www.youtube.com/results?search_query=cara+membuat+cv+lulusan+sma+tanpa+pengalaman' },
-            { id: 'art4', cat: 'keputusan', catLabel: 'Pengambilan Keputusan', type: 'Artikel • 4 mnt', title: 'Menimbang Pilihan Secara Realistis & Berdiskusi dengan Orang Tua', excerpt: 'Cara menjembatani impian pribadi, kondisi biaya keluarga, dan rencana cadangan (Plan B).', body: '<p>Tunjukkan hasil tabel di menu <strong>Bandingkan Pilihan</strong> saat berdiskusi dengan orang tua—mereka akan lebih percaya ketika melihat kamu sudah riset syarat, biaya, dan rencana cadangannya.</p>', videoUrl: 'https://www.youtube.com/results?search_query=tips+diskusi+pilihan+karier+dengan+orang+tua' }
-        ];
 
         function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
         function createEmptyRecord(email) { return { email: email.trim().toLowerCase(), allowed: true, joinedAt: new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}), kenaliDiri: null, comparisons: [], plans: [], consultations: [] }; }
@@ -910,15 +1202,56 @@
 
         function resetAllStudentForms() {
             kenaliSyncedForEmail = null;
+            currentExploreFilter = 'semua';
+            currentArticleFilter = 'semua';
+            tempChoices = { minat: [], aktivitas: [], kekuatan: [] };
             ['alert-kenali','alert-compare','alert-plan','alert-consult'].forEach(id => setSectionAlert(id, ''));
             ['formKenali','formCompare','formPlan','formConsult'].forEach(id => document.getElementById(id)?.reset());
             document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+            ['group-minat','group-aktivitas','group-kekuatan'].forEach(id => document.getElementById(id)?.classList.remove('choice-error'));
             ['kdMinat','kdAktivitas','kdKekuatan','kdKembang'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-            ['saved-kenali-box','compareTableContainer','planListContainer','consultHistoryContainer','finalCompletenessBanner','finalSavedListContainer'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
-            document.getElementById('rakaHomeQuote').innerText = 'Klik kami ya kalau lagi butuh penyemangat memilih masa depan!';
-            document.getElementById('sideNisaQuote').innerText = '"Satu langkah kecil hari ini sudah sangat berarti!"';
-            document.querySelectorAll('#exploreFilters .pill-btn').forEach((b,i) => b.classList.toggle('active', i===0));
-            document.querySelectorAll('#articleFilters .pill-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+            ['kenali-feedback-box','saved-kenali-box','jelajahi-connection-banner','artikel-connection-banner','bandingkan-quick-chips','rencana-quick-chips','compareTableContainer','planListContainer','consultHistoryContainer','finalCompletenessBanner','finalSavedListContainer'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+            renderChoicePills();
+        }
+
+        // PILIHAN CHIPS KENALI DIRI
+        function renderChoicePills() {
+            document.getElementById('pills-minat').innerHTML = minatOptions.map(o => `
+                <button type="button" class="choice-pill ${tempChoices.minat.includes(o.label)?'selected':''}" onclick="toggleChoice('minat','${esc(o.label)}')">${esc(o.label)}</button>
+            `).join('');
+            document.getElementById('pills-aktivitas').innerHTML = aktivitasOptions.map(lbl => `
+                <button type="button" class="choice-pill ${tempChoices.aktivitas.includes(lbl)?'selected':''}" onclick="toggleChoice('aktivitas','${esc(lbl)}')">${esc(lbl)}</button>
+            `).join('');
+            document.getElementById('pills-kekuatan').innerHTML = kekuatanOptions.map(lbl => `
+                <button type="button" class="choice-pill ${tempChoices.kekuatan.includes(lbl)?'selected':''}" onclick="toggleChoice('kekuatan','${esc(lbl)}')">${esc(lbl)}</button>
+            `).join('');
+            updateAlignedPlaceholders();
+        }
+
+        function toggleChoice(group, value) {
+            const arr = tempChoices[group];
+            const idx = arr.indexOf(value);
+            if (idx > -1) arr.splice(idx, 1);
+            else arr.push(value);
+            document.getElementById(`group-${group}`)?.classList.remove('choice-error');
+            setSectionAlert('alert-kenali', '');
+            renderChoicePills();
+        }
+
+        function updateAlignedPlaceholders() {
+            const mText = tempChoices.minat.length ? tempChoices.minat.join(', ') : 'bidang yang kamu pilih';
+            const aText = tempChoices.aktivitas.length ? tempChoices.aktivitas.join(', ') : 'aktivitas yang kamu pilih';
+            const kText = tempChoices.kekuatan.length ? tempChoices.kekuatan.join(', ') : 'kekuatan yang kamu pilih';
+
+            document.getElementById('kdMinat').placeholder = tempChoices.minat.length
+                ? `Kamu memilih minat "${mText}". Ceritakan kegiatan/topik di bidang tersebut yang membuatmu lupa waktu dan alasannya...`
+                : 'Contoh: Saya lupa waktu saat membuat karya desain atau mengutak-atik komputer, karena senang melihat ide jadi nyata.';
+            document.getElementById('kdAktivitas').placeholder = tempChoices.aktivitas.length
+                ? `Selaras dengan pilihan "${aText}", ceritakan satu aktivitas di sekolah atau luar sekolah yang paling kamu nikmati...`
+                : 'Contoh: Ikut praktik bengkel/ekskul atau kerja kelompok proyek sekolah, karena senang praktik langsung.';
+            document.getElementById('kdKekuatan').placeholder = tempChoices.kekuatan.length
+                ? `Kamu merasakan kekuatan "${kText}". Ceritakan contoh situasi nyata saat kamu menggunakan kekuatan tersebut...`
+                : 'Contoh: Saya teliti dan sabar saat membantu teman menyelesaikan tugas atau memperbaiki alat.';
         }
 
         async function saveCurrentStudentToCloud() {
@@ -988,12 +1321,14 @@
         function launchStudentApp(email, initialRecord) {
             currentStudentEmail = email; currentStudentData = normalizeRecord(email, initialRecord);
             resetAllStudentForms();
+            currentExploreFilter = currentStudentData.kenaliDiri ? 'rekomendasi' : 'semua';
+            currentArticleFilter = currentStudentData.kenaliDiri ? 'minat' : 'semua';
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('admin-app').classList.remove('active');
             document.getElementById('student-app').classList.add('active');
             document.getElementById('floatingWaBtn').classList.add('visible');
             document.getElementById('sideStudentEmail').innerText = email;
-            openStudentPage('beranda'); renderExplore('semua'); renderArticles('semua'); renderStudentAll();
+            openStudentPage('beranda'); renderStudentAll();
 
             if (unsubStudent) unsubStudent();
             unsubStudent = usersCol.doc(email).onSnapshot(doc => {
@@ -1052,6 +1387,14 @@
             document.querySelectorAll('#student-app .nav-item[data-page]').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
             document.querySelectorAll('.page-view').forEach(s=>s.classList.remove('active'));
             document.getElementById(`view-${id}`).classList.add('active');
+            if (id === 'jelajahi') {
+                currentExploreFilter = currentStudentData?.kenaliDiri ? 'rekomendasi' : 'semua';
+                renderExploreSection();
+            }
+            if (id === 'artikel') {
+                currentArticleFilter = currentStudentData?.kenaliDiri ? 'minat' : 'semua';
+                renderArticlesSection();
+            }
             closeAllDrawers(); window.scrollTo({top:0,behavior:'smooth'});
         }
         function openAdminPage(id) {
@@ -1062,43 +1405,154 @@
         }
         function closeModal(id) { document.getElementById(id).classList.remove('open'); if (id==='inspectModal') currentInspectEmail = null; }
 
-        // AKTIVITAS SISWA + VALIDASI
+        // AKTIVITAS SISWA
         async function saveKenaliDiri(e) {
             e.preventDefault(); if (!currentStudentData) return;
+            setSectionAlert('alert-kenali', '');
+
+            const missingGroups = [];
+            ['minat','aktivitas','kekuatan'].forEach(g => {
+                const grpEl = document.getElementById(`group-${g}`);
+                grpEl?.classList.remove('choice-error');
+                if (!tempChoices[g].length) {
+                    grpEl?.classList.add('choice-error');
+                    missingGroups.push(g === 'minat' ? 'Minat yang kamu pilih' : (g === 'aktivitas' ? 'Aktivitas yang kamu sukai' : 'Kekuatan yang kamu rasakan'));
+                }
+            });
+            if (missingGroups.length) {
+                const msg = `Silakan pilih minimal satu opsi pada: ${missingGroups.join(', ')}.`;
+                setSectionAlert('alert-kenali', msg, 'error'); showToast(msg, 'error'); return;
+            }
+
             const ok = validateFields([
-                { id: 'kdMinat', label: 'Minat Utama' }, { id: 'kdAktivitas', label: 'Aktivitas Disukai' },
-                { id: 'kdKekuatan', label: 'Kekuatan Diri' }, { id: 'kdKembang', label: 'Hal yang Ingin Dikembangkan' }
+                { id: 'kdMinat', label: 'Cerita Minat' },
+                { id: 'kdAktivitas', label: 'Cerita Aktivitas Disukai' },
+                { id: 'kdKekuatan', label: 'Cerita Kekuatan Diri' },
+                { id: 'kdKembang', label: 'Hal yang Ingin Dikembangkan' }
             ], 'alert-kenali');
             if (!ok) return;
+
+            const rawData = {
+                selectedMinat: [...tempChoices.minat],
+                selectedAktivitas: [...tempChoices.aktivitas],
+                selectedKekuatan: [...tempChoices.kekuatan],
+                minat: document.getElementById('kdMinat').value.trim(),
+                aktivitas: document.getElementById('kdAktivitas').value.trim(),
+                kekuatan: document.getElementById('kdKekuatan').value.trim(),
+                kembang: document.getElementById('kdKembang').value.trim()
+            };
+            const matchedDomains = getAllMatchedDomains(rawData);
+            const primaryDom = matchedDomains[0];
+            const combinedMajors = [...new Set(matchedDomains.flatMap(d => d.majors))];
+
             currentStudentData.kenaliDiri = {
-                minat: document.getElementById('kdMinat').value.trim(), aktivitas: document.getElementById('kdAktivitas').value.trim(),
-                kekuatan: document.getElementById('kdKekuatan').value.trim(), kembang: document.getElementById('kdKembang').value.trim(),
+                ...rawData,
+                domainId: primaryDom.id,
+                domainLabel: matchedDomains.map(d => d.label).join(' & '),
+                recommendedMajors: combinedMajors,
+                advice: primaryDom.advice,
                 updatedAt: new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
             };
+            currentExploreFilter = 'rekomendasi';
+            currentArticleFilter = 'minat';
             renderStudentAll();
-            if (await saveCurrentStudentToCloud()) showToast('Refleksi Kenali Diri tersimpan ke Firebase!', 'success');
+            if (await saveCurrentStudentToCloud()) {
+                showToast(`Tersimpan! Saran jurusan serta artikel & video pendidikan disesuaikan ke bidang ${currentStudentData.kenaliDiri.domainLabel}.`, 'success');
+            }
         }
+
         function nextFromKenali() {
             if (!currentStudentData?.kenaliDiri) {
-                const msg = 'Data Kenali Diri belum diisi atau belum disimpan! Lengkapi dan klik "Simpan Refleksi Diri" dulu ya.';
+                const msg = 'Data Kenali Diri belum diisi atau belum disimpan! Lengkapi pilihan & jawaban lalu klik "Simpan & Lihat Saran Jurusan".';
                 setSectionAlert('alert-kenali', msg, 'error'); showToast(msg, 'error'); return;
             }
             openStudentPage('jelajahi');
         }
 
-        function filterExplore(cat, btn) { document.querySelectorAll('#exploreFilters .pill-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); renderExplore(cat); }
-        function renderExplore(cat) {
-            const list = cat==='semua' ? exploreData : exploreData.filter(i=>i.cat===cat);
+        function filterExplore(cat) { currentExploreFilter = cat; renderExploreSection(); }
+
+        function renderExploreSection() {
+            const kd = currentStudentData?.kenaliDiri;
+            const matchedDomains = getAllMatchedDomains(kd);
+            const primaryDom = matchedDomains[0];
+            const domainTitle = kd?.domainLabel || primaryDom.label;
+            const allRecPathways = matchedDomains.flatMap(d => d.pathways);
+            const combinedMajors = kd?.recommendedMajors || primaryDom.majors;
+
+            document.querySelectorAll('#exploreFilters .pill-btn').forEach(b => b.classList.remove('active'));
+            const activePill = Array.from(document.querySelectorAll('#exploreFilters .pill-btn')).find(b => b.getAttribute('onclick')?.includes(`'${currentExploreFilter}'`));
+            if (activePill) activePill.classList.add('active');
+
+            const connEl = document.getElementById('jelajahi-connection-banner');
+            if (kd) {
+                connEl.innerHTML = `
+                    <div class="cheer-banner" style="border-color:var(--gold-400); background:linear-gradient(120deg,#FFFDF7,#E2F0FE); align-items:flex-start;">
+                        <svg width="46" height="56" class="float-boy" style="flex-shrink:0;"><use href="#char-boy"/></svg>
+                        <div style="flex:1;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                                <strong>Terhubung dari Kenali Diri • ${esc(domainTitle)}</strong>
+                                <span class="tag tag-gold">Saran Terpersonalisasi</span>
+                            </div>
+                            <p style="margin-bottom:8px;">Jalur pendidikan dan situs resmi berikut disesuaikan dengan minatmu. Klik salah satu jurusan di bawah untuk langsung membandingkannya:</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                ${combinedMajors.map(m => `<button type="button" class="major-chip" onclick="prefillCompare('${esc(m)}')">+ Bandingkan: ${esc(m)}</button>`).join('')}
+                            </div>
+                        </div>
+                    </div>`;
+            } else {
+                connEl.innerHTML = `
+                    <div class="cheer-banner">
+                        <svg width="46" height="56" class="float-girl" style="flex-shrink:0;"><use href="#char-girl"/></svg>
+                        <div style="flex:1;">
+                            <strong>Ingin rekomendasi situs resmi yang sesuai minatmu?</strong>
+                            <p>Pilih minatmu di menu <strong>Kenali Diri</strong> terlebih dahulu agar halaman ini otomatis menampilkan jalur dan website resmi sesuai bidangmu.</p>
+                        </div>
+                        <button class="btn btn-gold btn-sm" onclick="openStudentPage('kenali')">Isi Kenali Diri</button>
+                    </div>`;
+            }
+
+            let list = [];
+            if (currentExploreFilter === 'rekomendasi') {
+                list = allRecPathways.map(p => ({ ...p, isRec: true }));
+            } else if (currentExploreFilter === 'semua') {
+                const recCards = kd ? allRecPathways.map(p => ({ ...p, isRec: true })) : [];
+                list = [...recCards, ...generalExploreData];
+            } else {
+                const recFiltered = kd ? allRecPathways.filter(p => p.cat === currentExploreFilter).map(p => ({ ...p, isRec: true })) : [];
+                const genFiltered = generalExploreData.filter(i => i.cat === currentExploreFilter);
+                list = [...recFiltered, ...genFiltered];
+            }
+
             document.getElementById('exploreGrid').innerHTML = list.map(i => `
-                <article class="pathway-card"><div>
-                    <span class="tag tag-navy" style="margin-bottom:8px;">${esc(i.catLabel)}</span>
+                <article class="pathway-card ${i.isRec ? 'rec-highlight' : ''}"><div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                        <span class="tag ${i.isRec ? 'tag-gold' : 'tag-navy'}">${esc(i.catLabel)}</span>
+                        ${i.isRec ? '<span class="tag tag-green">Sesuai Minatmu</span>' : ''}
+                    </div>
                     <h3 style="font-size:17px; margin-bottom:6px;">${esc(i.title)}</h3>
                     <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">${esc(i.desc)}</p>
                     <ul style="padding-left:18px; font-size:12.5px;">${i.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-                    <div class="official-links">${i.links.map(l=>`<a class="official-link" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
-                </div><button class="btn btn-pastel btn-sm" onclick="prefillCompare('${esc(i.title)}')">Bandingkan Jalur Ini</button></article>`).join('');
+                    <div class="official-links">${i.links.map(l=>`<a class="official-link" href="${l.url}" target="_blank" rel="noopener">🌐 ${esc(l.label)}</a>`).join('')}</div>
+                </div><button class="btn ${i.isRec ? 'btn-gold' : 'btn-pastel'} btn-sm" onclick="prefillCompare('${esc(i.title)}', '${esc(i.links[0]?.label || '')}')">Bandingkan Jalur Ini →</button></article>`).join('');
         }
-        function prefillCompare(title) { document.getElementById('cmpNama').value = title; openStudentPage('bandingkan'); showToast('Pilihan masuk ke form Bandingkan.'); }
+
+        function prefillCompare(title, sourceHint = '') {
+            document.getElementById('cmpNama').value = title;
+            if (sourceHint && !document.getElementById('cmpInfo').value.trim()) {
+                document.getElementById('cmpInfo').value = `Cek jadwal & syarat resmi di ${sourceHint}`;
+            }
+            openStudentPage('bandingkan');
+            showToast(`"${title}" masuk ke formulir Bandingkan Pilihan.`, 'success');
+        }
+
+        function prefillPlanFromCompare(nama, tenggat) {
+            document.getElementById('plnTujuan').value = `Mempersiapkan pilihan: ${nama}`;
+            if (!document.getElementById('plnTindakan').value.trim()) {
+                document.getElementById('plnTindakan').value = `Melengkapi syarat & berkas pendaftaran untuk ${nama} (Target: ${tenggat})`;
+            }
+            openStudentPage('rencana');
+            showToast(`"${nama}" diteruskan ke Rencana Langkah.`, 'success');
+        }
 
         async function addComparison(e) {
             e.preventDefault(); if (!currentStudentData) return;
@@ -1152,21 +1606,78 @@
         async function togglePlanStatus(id) { const p = currentStudentData.plans.find(x=>x.id===id); if(p) p.done=!p.done; renderStudentAll(); await saveCurrentStudentToCloud(); }
         async function deletePlan(id) { currentStudentData.plans = currentStudentData.plans.filter(x=>x.id!==id); renderStudentAll(); await saveCurrentStudentToCloud(); }
 
-        function filterArticles(cat, btn) { document.querySelectorAll('#articleFilters .pill-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); renderArticles(cat); }
-        function renderArticles(cat) {
-            const list = cat==='semua' ? articlesData : articlesData.filter(a=>a.cat===cat);
+        // ARTIKEL & VIDEO PENDIDIKAN TERHUBUNG MINAT & BAKAT
+        function getAllAvailableArticles() {
+            const kd = currentStudentData?.kenaliDiri;
+            const matchedDomains = getAllMatchedDomains(kd);
+            const domainArticles = kd ? matchedDomains.flatMap(d => (d.eduMedia || []).map(a => ({ ...a, isRec: true }))) : [];
+            return [...domainArticles, ...baseArticlesData];
+        }
+
+        function filterArticles(cat) { currentArticleFilter = cat; renderArticlesSection(); }
+
+        function renderArticlesSection() {
+            const kd = currentStudentData?.kenaliDiri;
+            const matchedDomains = getAllMatchedDomains(kd);
+            const domainTitle = kd?.domainLabel || matchedDomains[0].label;
+
+            document.querySelectorAll('#articleFilters .pill-btn').forEach(b => b.classList.remove('active'));
+            const activePill = Array.from(document.querySelectorAll('#articleFilters .pill-btn')).find(b => b.getAttribute('onclick')?.includes(`'${currentArticleFilter}'`));
+            if (activePill) activePill.classList.add('active');
+
+            const bannerEl = document.getElementById('artikel-connection-banner');
+            if (kd) {
+                bannerEl.innerHTML = `
+                    <div class="cheer-banner" style="border-color:var(--gold-400); background:linear-gradient(120deg,#FFFDF7,#E2F0FE);">
+                        <svg width="46" height="56" class="float-girl" style="flex-shrink:0;"><use href="#char-girl"/></svg>
+                        <div>
+                            <strong>Materi Pendidikan Disesuaikan • Bidang ${esc(domainTitle)}</strong>
+                            <p>Artikel dan referensi video di bawah ini dipilih sesuai minat <em>(${esc((kd.selectedMinat||[]).join(', '))})</em> serta kekuatan <em>(${esc((kd.selectedKekuatan||[]).join(', '))})</em> yang kamu pilih di Kenali Diri.</p>
+                        </div>
+                    </div>`;
+            } else {
+                bannerEl.innerHTML = `
+                    <div class="cheer-banner">
+                        <svg width="46" height="56" class="float-boy" style="flex-shrink:0;"><use href="#char-boy"/></svg>
+                        <div style="flex:1;">
+                            <strong>Ingin artikel & video pendidikan sesuai jurusan impianmu?</strong>
+                            <p>Lengkapi pilihan minat & bakat di menu <strong>Kenali Diri</strong> agar pustaka ini otomatis menampilkan materi pendidikan yang relevan untukmu.</p>
+                        </div>
+                        <button class="btn btn-gold btn-sm" onclick="openStudentPage('kenali')">Isi Kenali Diri</button>
+                    </div>`;
+            }
+
+            const allArts = getAllAvailableArticles();
+            let list = [];
+            if (currentArticleFilter === 'minat') {
+                const recOnly = allArts.filter(a => a.isRec);
+                list = recOnly.length ? recOnly : allArts;
+            } else if (currentArticleFilter === 'semua') {
+                list = allArts;
+            } else {
+                list = allArts.filter(a => a.cat === currentArticleFilter);
+            }
+
             document.getElementById('articleGrid').innerHTML = list.map(a => `
-                <article class="pathway-card"><div>
-                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="tag tag-navy">${esc(a.catLabel)}</span><small style="color:var(--text-muted);font-weight:700;">${esc(a.type)}</small></div>
+                <article class="pathway-card ${a.isRec ? 'rec-highlight' : ''}"><div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <span class="tag ${a.isRec ? 'tag-gold' : 'tag-navy'}">${esc(a.catLabel)}</span>
+                            ${a.isRec ? '<span class="tag tag-green">Sesuai Minatmu</span>' : ''}
+                        </div>
+                        <small style="color:var(--text-muted);font-weight:700;">${esc(a.type)}</small>
+                    </div>
                     <h3 style="font-size:17px;margin-bottom:6px;">${esc(a.title)}</h3>
                     <p style="font-size:13px;color:var(--text-sub);margin-bottom:14px;">${esc(a.excerpt)}</p>
-                </div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-navy btn-sm" onclick="openArticleModal('${a.id}')">Baca Materi</button><a class="btn btn-outline btn-sm" href="${a.videoUrl}" target="_blank" rel="noopener">Referensi Video</a></div></article>`).join('');
+                </div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-navy btn-sm" onclick="openArticleModal('${a.id}')">Baca Materi</button><a class="btn ${a.isRec ? 'btn-gold' : 'btn-outline'} btn-sm" href="${a.videoUrl}" target="_blank" rel="noopener">Tonton Video Pendidikan</a></div></article>`).join('');
         }
+
         function openArticleModal(id) {
-            const a = articlesData.find(x=>x.id===id); if(!a) return;
+            const a = getAllAvailableArticles().find(x => x.id === id);
+            if (!a) return;
             document.getElementById('artModalCat').innerText = `${a.catLabel} • ${a.type}`;
             document.getElementById('artModalTitle').innerText = a.title;
-            document.getElementById('artModalBody').innerHTML = `${a.body}<div style="margin-top:18px;padding-top:14px;border-top:2px solid var(--border);display:flex;gap:8px;"><a class="btn btn-gold btn-sm" href="${a.videoUrl}" target="_blank" rel="noopener">Tonton Video</a><button class="btn btn-outline btn-sm" onclick="closeModal('articleModal')">Tutup</button></div>`;
+            document.getElementById('artModalBody').innerHTML = `${a.body}<div style="margin-top:18px;padding-top:14px;border-top:2px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-gold btn-sm" href="${a.videoUrl}" target="_blank" rel="noopener">Tonton Referensi Video</a><button class="btn btn-outline btn-sm" onclick="closeModal('articleModal')">Tutup</button></div>`;
             document.getElementById('articleModal').classList.add('open');
         }
 
@@ -1191,10 +1702,16 @@
             if (await saveCurrentStudentToCloud()) showToast('Permintaan konsultasi terkirim ke Guru BK!', 'success');
         }
 
-        // EKSPOR PDF (SISWA & ADMIN) — RENDER KANVAS TERLIHAT AGAR TIDAK PERNAH LEMBAR PUTIH
+        // EKSPOR PDF (SISWA & ADMIN)
         function buildPdfReportHTML(u) {
             const missCount = getMissingSections(u).length;
             const doneCount = 4 - missCount;
+            const dom = analyzeKenaliDiri(u.kenaliDiri);
+            const majorsList = u.kenaliDiri?.recommendedMajors || dom.majors;
+            const selMinat = (u.kenaliDiri?.selectedMinat || []).join(', ') || '-';
+            const selAkt = (u.kenaliDiri?.selectedAktivitas || []).join(', ') || '-';
+            const selKek = (u.kenaliDiri?.selectedKekuatan || []).join(', ') || '-';
+
             return `
                 <div style="font-family: Arial, Helvetica, sans-serif; color:#162B47; background:#FFFFFF; line-height:1.55; font-size:12px;">
                     <div style="background:#183B6B; color:#FFFFFF; padding:16px 20px; border-radius:10px; margin-bottom:14px;">
@@ -1204,13 +1721,19 @@
                     </div>
 
                     <div style="border:1.5px solid #D8E8F8; background:#FFFFFF; border-radius:9px; padding:12px 14px; margin-bottom:11px; page-break-inside:avoid;">
-                        <h3 style="color:#183B6B; font-size:13.5px; margin:0 0 7px 0; border-bottom:1px solid #C6E2FC; padding-bottom:4px;">1. Kenali Diri</h3>
+                        <h3 style="color:#183B6B; font-size:13.5px; margin:0 0 7px 0; border-bottom:1px solid #C6E2FC; padding-bottom:4px;">1. Kenali Diri & Rekomendasi Jurusan</h3>
                         ${u.kenaliDiri ? `
-                            <p style="margin:3px 0;"><strong>Minat Utama:</strong> ${esc(u.kenaliDiri.minat)}</p>
-                            <p style="margin:3px 0;"><strong>Aktivitas Disukai:</strong> ${esc(u.kenaliDiri.aktivitas)}</p>
-                            <p style="margin:3px 0;"><strong>Kekuatan Diri:</strong> ${esc(u.kenaliDiri.kekuatan)}</p>
-                            <p style="margin:3px 0;"><strong>Ingin Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</p>
-                            <p style="margin:4px 0 0 0; font-size:10.5px; color:#546B87;">Terakhir diperbarui: ${esc(u.kenaliDiri.updatedAt || '-')}</p>
+                            <p style="margin:3px 0;"><strong>Pilihan Minat:</strong> ${esc(selMinat)}</p>
+                            <p style="margin:3px 0;"><strong>Pilihan Aktivitas:</strong> ${esc(selAkt)}</p>
+                            <p style="margin:3px 0;"><strong>Pilihan Kekuatan:</strong> ${esc(selKek)}</p>
+                            <p style="margin:5px 0 3px;"><strong>Cerita Minat:</strong> ${esc(u.kenaliDiri.minat)}</p>
+                            <p style="margin:3px 0;"><strong>Cerita Aktivitas Disukai:</strong> ${esc(u.kenaliDiri.aktivitas)}</p>
+                            <p style="margin:3px 0;"><strong>Cerita Kekuatan Diri:</strong> ${esc(u.kenaliDiri.kekuatan)}</p>
+                            <p style="margin:3px 0;"><strong>Hal Ingin Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</p>
+                            <div style="background:#FFF8EB; border:1px solid #FFC55A; border-radius:7px; padding:8px 10px; margin-top:7px;">
+                                <strong>Rumpun Bidang:</strong> ${esc(u.kenaliDiri.domainLabel || dom.label)}<br>
+                                <strong>Saran Jurusan:</strong> ${majorsList.map(esc).join(', ')}
+                            </div>
                         ` : '<p style="margin:3px 0; color:#7F95B0;">Belum diisi oleh siswa.</p>'}
                     </div>
 
@@ -1257,12 +1780,11 @@
         }
 
         async function getFreshUserRecordForExport(fallbackUser, isAdmin) {
-            if (!fallbackUser?.email) return fallbackUser;
-            if (!isAdmin) return fallbackUser;
+            if (!fallbackUser?.email || !isAdmin) return fallbackUser;
             try {
                 const snap = await usersCol.doc(fallbackUser.email).get();
                 if (snap.exists) return normalizeRecord(fallbackUser.email, snap.data());
-            } catch (e) { console.warn('Menggunakan data cache lokal:', e); }
+            } catch (e) { console.warn('Menggunakan cache lokal:', e); }
             return fallbackUser;
         }
 
@@ -1293,7 +1815,6 @@
 
             if (btnEl) btnEl.innerText = 'Membuat PDF...';
 
-            // Buat overlay kanvas aktif di posisi (0,0) agar html2canvas selalu merender penuh (tidak pernah lembar putih)
             const host = document.createElement('div');
             host.style.cssText = 'position:fixed; inset:0; z-index:99999; background:rgba(15,37,68,0.68); display:flex; justify-content:center; align-items:flex-start; overflow-y:auto; padding:24px 12px;';
             const renderTarget = document.createElement('div');
@@ -1358,6 +1879,8 @@
             const u = currentStudentData; if (!u) return;
             const miss = getMissingSections(u);
             const steps = 4 - miss.length;
+            const dom = analyzeKenaliDiri(u.kenaliDiri);
+
             document.getElementById('progBarFill').style.width = `${steps*25}%`;
             document.getElementById('progPercentText').innerText = `${steps*25}% Selesai`;
             document.getElementById('progHintText').innerText = miss.length === 0
@@ -1377,18 +1900,98 @@
 
             if (kenaliSyncedForEmail !== currentStudentEmail) {
                 kenaliSyncedForEmail = currentStudentEmail;
+                tempChoices = {
+                    minat: Array.isArray(u.kenaliDiri?.selectedMinat) ? [...u.kenaliDiri.selectedMinat] : [],
+                    aktivitas: Array.isArray(u.kenaliDiri?.selectedAktivitas) ? [...u.kenaliDiri.selectedAktivitas] : [],
+                    kekuatan: Array.isArray(u.kenaliDiri?.selectedKekuatan) ? [...u.kenaliDiri.selectedKekuatan] : []
+                };
+                renderChoicePills();
                 document.getElementById('kdMinat').value = u.kenaliDiri?.minat && u.kenaliDiri.minat!=='-' ? u.kenaliDiri.minat : '';
                 document.getElementById('kdAktivitas').value = u.kenaliDiri?.aktivitas && u.kenaliDiri.aktivitas!=='-' ? u.kenaliDiri.aktivitas : '';
                 document.getElementById('kdKekuatan').value = u.kenaliDiri?.kekuatan && u.kenaliDiri.kekuatan!=='-' ? u.kenaliDiri.kekuatan : '';
                 document.getElementById('kdKembang').value = u.kenaliDiri?.kembang && u.kenaliDiri.kembang!=='-' ? u.kenaliDiri.kembang : '';
             }
 
-            document.getElementById('saved-kenali-box').innerHTML = u.kenaliDiri
-                ? `<div class="saved-panel"><div class="saved-panel-head"><h4>✓ Catatan Kenali Diri Tersimpan</h4><span class="tag tag-green">Diperbarui ${esc(u.kenaliDiri.updatedAt)}</span></div><ul><li><strong>Minat:</strong> ${esc(u.kenaliDiri.minat)}</li><li><strong>Aktivitas Disukai:</strong> ${esc(u.kenaliDiri.aktivitas)}</li><li><strong>Kekuatan Diri:</strong> ${esc(u.kenaliDiri.kekuatan)}</li><li><strong>Ingin Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</li></ul></div>` : '';
+            if (u.kenaliDiri) {
+                const majors = u.kenaliDiri.recommendedMajors || dom.majors;
+                const domainTitle = u.kenaliDiri.domainLabel || dom.label;
+                const adviceText = u.kenaliDiri.advice || dom.advice;
+                const selMinatText = (u.kenaliDiri.selectedMinat || []).join(', ') || '-';
+                const selAktText = (u.kenaliDiri.selectedAktivitas || []).join(', ') || '-';
+                const selKekText = (u.kenaliDiri.selectedKekuatan || []).join(', ') || '-';
+
+                document.getElementById('kenali-feedback-box').innerHTML = `
+                    <div class="feedback-card">
+                        <div class="feedback-head">
+                            <div style="display:flex; align-items:center; gap:9px;">
+                                <svg width="38" height="46" style="flex-shrink:0;"><use href="#char-boy"/></svg>
+                                <div>
+                                    <span class="tag tag-gold">Umpan Balik & Saran Jurusan</span>
+                                    <h4 style="font-size:16px; color:var(--navy-950); margin-top:2px;">Kecenderungan Bidang: ${esc(domainTitle)}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="font-size:13.2px; color:var(--text-main); line-height:1.6;">${esc(adviceText)}</p>
+                        <p style="font-size:12.5px; font-weight:800; color:var(--navy-900); margin-top:10px;">Saran Jurusan / Jalur yang Bisa Kamu Eksplorasi:</p>
+                        <div class="major-chips">
+                            ${majors.map(m => `<span class="major-chip" onclick="prefillCompare('${esc(m)}')" title="Klik untuk membandingkan jurusan ini">🎓 ${esc(m)}</span>`).join('')}
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px dashed var(--gold-400);">
+                            <small style="color:var(--text-sub); font-weight:600;">*Saran ini merupakan panduan eksplorasi awal, bukan penentu mutlak.</small>
+                            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-pastel btn-sm" onclick="openStudentPage('artikel')">Materi Pendidikan ${esc(domainTitle)}</button>
+                                <button type="button" class="btn btn-navy btn-sm" onclick="openStudentPage('jelajahi')">Jelajahi Web Resmi →</button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                document.getElementById('saved-kenali-box').innerHTML = `
+                    <div class="saved-panel">
+                        <div class="saved-panel-head"><h4>✓ Catatan Kenali Diri Tersimpan</h4><span class="tag tag-green">Diperbarui ${esc(u.kenaliDiri.updatedAt)}</span></div>
+                        <ul>
+                            <li><strong>Pilihan Minat:</strong> ${esc(selMinatText)}</li>
+                            <li><strong>Pilihan Aktivitas:</strong> ${esc(selAktText)}</li>
+                            <li><strong>Pilihan Kekuatan:</strong> ${esc(selKekText)}</li>
+                            <li><strong>Cerita Minat:</strong> ${esc(u.kenaliDiri.minat)}</li>
+                            <li><strong>Cerita Aktivitas Disukai:</strong> ${esc(u.kenaliDiri.aktivitas)}</li>
+                            <li><strong>Cerita Kekuatan Diri:</strong> ${esc(u.kenaliDiri.kekuatan)}</li>
+                            <li><strong>Ingin Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</li>
+                        </ul>
+                    </div>`;
+            } else {
+                document.getElementById('kenali-feedback-box').innerHTML = '';
+                document.getElementById('saved-kenali-box').innerHTML = '';
+            }
+
+            renderExploreSection();
+            renderArticlesSection();
+
+            const bandChipsEl = document.getElementById('bandingkan-quick-chips');
+            if (u.kenaliDiri) {
+                const majors = u.kenaliDiri.recommendedMajors || dom.majors;
+                bandChipsEl.innerHTML = `
+                    <div class="card card-pastel" style="padding:14px 18px; margin-bottom:16px;">
+                        <p style="font-size:12.5px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">Pilih cepat dari saran jurusanmu (${esc(u.kenaliDiri.domainLabel || dom.label)}):</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            ${majors.map(m => `<button type="button" class="major-chip" onclick="document.getElementById('cmpNama').value='${esc(m)}'; document.getElementById('cmpNama').focus();">+ ${esc(m)}</button>`).join('')}
+                        </div>
+                    </div>`;
+            } else { bandChipsEl.innerHTML = ''; }
 
             document.getElementById('compareTableContainer').innerHTML = !u.comparisons.length
                 ? `<p style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">Belum ada pilihan yang dibandingkan.</p>`
-                : `<div class="table-wrap"><table class="compare-table"><thead><tr><th>Pilihan</th><th>Minat</th><th>Syarat</th><th>Biaya</th><th>Lokasi & Tenggat</th><th>Info Dicari</th><th>Aksi</th></tr></thead><tbody>${u.comparisons.map(c=>`<tr><td><strong>${esc(c.nama)}</strong></td><td><span class="tag tag-navy">${esc(c.minat)}</span></td><td>${esc(c.syarat)}</td><td>${esc(c.biaya)}</td><td>${esc(c.lokasi)} (${esc(c.tenggat)})</td><td>${esc(c.info)}</td><td><button class="btn btn-danger-soft btn-sm" onclick="deleteComparison(${c.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div>`;
+                : `<div class="table-wrap"><table class="compare-table"><thead><tr><th>Pilihan</th><th>Minat</th><th>Syarat</th><th>Biaya</th><th>Lokasi & Tenggat</th><th>Info Dicari</th><th>Aksi</th></tr></thead><tbody>${u.comparisons.map(c=>`<tr><td><strong>${esc(c.nama)}</strong></td><td><span class="tag tag-navy">${esc(c.minat)}</span></td><td>${esc(c.syarat)}</td><td>${esc(c.biaya)}</td><td>${esc(c.lokasi)} (${esc(c.tenggat)})</td><td>${esc(c.info)}</td><td style="white-space:nowrap;"><button class="btn btn-pastel btn-sm" style="margin-right:4px;" onclick="prefillPlanFromCompare('${esc(c.nama)}','${esc(c.tenggat)}')">Rencanakan</button><button class="btn btn-danger-soft btn-sm" onclick="deleteComparison(${c.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div>`;
+
+            const renChipsEl = document.getElementById('rencana-quick-chips');
+            if (u.comparisons.length) {
+                renChipsEl.innerHTML = `
+                    <div class="card card-pastel" style="padding:14px 18px; margin-bottom:16px;">
+                        <p style="font-size:12.5px; font-weight:800; color:var(--navy-900); margin-bottom:8px;">Teruskan pilihan yang sudah kamu bandingkan menjadi rencana langkah:</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            ${u.comparisons.map(c => `<button type="button" class="major-chip" onclick="prefillPlanFromCompare('${esc(c.nama)}','${esc(c.tenggat)}')">→ ${esc(c.nama)}</button>`).join('')}
+                        </div>
+                    </div>`;
+            } else { renChipsEl.innerHTML = ''; }
 
             document.getElementById('planListContainer').innerHTML = !u.plans.length
                 ? `<p style="text-align:center;padding:18px;color:var(--text-muted);font-size:13px;">Belum ada rencana langkah.</p>`
@@ -1402,8 +2005,13 @@
                 ? `<div class="alert-box success" style="display:block;">Selamat! Seluruh 4 bagian data Arah Karier sudah terisi lengkap dan siap diunduh sebagai PDF.</div>`
                 : `<div class="alert-box warn" style="display:block;">Masih ada <strong>${miss.length} bagian data yang belum diisi</strong>. Klik untuk melengkapi:<div class="missing-chip-list">${miss.map(m => `<button type="button" class="missing-chip" onclick="openStudentPage('${m.page}')">+ ${esc(m.label)}</button>`).join('')}</div></div>`;
 
+            const majorsSummary = (u.kenaliDiri?.recommendedMajors || dom.majors).join(', ');
+            const selMinatSum = (u.kenaliDiri?.selectedMinat || []).join(', ') || '-';
+            const selAktSum = (u.kenaliDiri?.selectedAktivitas || []).join(', ') || '-';
+            const selKekSum = (u.kenaliDiri?.selectedKekuatan || []).join(', ') || '-';
+
             document.getElementById('finalSavedListContainer').innerHTML = `
-                <div class="summary-block"><h4>1. Kenali Diri <span class="tag ${u.kenaliDiri?'tag-green':'tag-red'}">${u.kenaliDiri?'Tersimpan':'Belum Diisi'}</span></h4>${u.kenaliDiri ? `<p><strong>Minat:</strong> ${esc(u.kenaliDiri.minat)}<br><strong>Aktivitas:</strong> ${esc(u.kenaliDiri.aktivitas)}<br><strong>Kekuatan:</strong> ${esc(u.kenaliDiri.kekuatan)}<br><strong>Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</p>` : '<p style="color:var(--text-muted);">Belum diisi.</p>'}</div>
+                <div class="summary-block"><h4>1. Kenali Diri & Saran Jurusan <span class="tag ${u.kenaliDiri?'tag-green':'tag-red'}">${u.kenaliDiri?'Tersimpan':'Belum Diisi'}</span></h4>${u.kenaliDiri ? `<p><strong>Pilihan Minat:</strong> ${esc(selMinatSum)}<br><strong>Pilihan Aktivitas:</strong> ${esc(selAktSum)}<br><strong>Pilihan Kekuatan:</strong> ${esc(selKekSum)}<br><strong>Cerita Minat:</strong> ${esc(u.kenaliDiri.minat)}<br><strong>Cerita Aktivitas:</strong> ${esc(u.kenaliDiri.aktivitas)}<br><strong>Cerita Kekuatan:</strong> ${esc(u.kenaliDiri.kekuatan)}<br><strong>Dikembangkan:</strong> ${esc(u.kenaliDiri.kembang)}</p><p style="margin-top:6px; color:var(--navy-900);"><strong>Rumpun Bidang:</strong> ${esc(u.kenaliDiri.domainLabel || dom.label)} • <strong>Saran Jurusan:</strong> ${esc(majorsSummary)}</p>` : '<p style="color:var(--text-muted);">Belum diisi.</p>'}</div>
                 <div class="summary-block"><h4>2. Bandingkan Pilihan <span class="tag ${u.comparisons.length?'tag-green':'tag-red'}">${u.comparisons.length ? u.comparisons.length + ' Pilihan' : 'Belum Diisi'}</span></h4>${u.comparisons.length ? `<ul style="padding-left:18px;">${u.comparisons.map(c=>`<li><strong>${esc(c.nama)}</strong> (${esc(c.minat)}) — Syarat: ${esc(c.syarat)} | Biaya: ${esc(c.biaya)} | Lokasi: ${esc(c.lokasi)} (${esc(c.tenggat)})</li>`).join('')}</ul>` : '<p style="color:var(--text-muted);">Belum ada pilihan yang dibandingkan.</p>'}</div>
                 <div class="summary-block"><h4>3. Rencana Langkah <span class="tag ${u.plans.length?'tag-green':'tag-red'}">${u.plans.length ? u.plans.length + ' Rencana' : 'Belum Diisi'}</span></h4>${u.plans.length ? `<ul style="padding-left:18px;">${u.plans.map(p=>`<li><strong>${esc(p.tujuan)}</strong> [${p.done?'Selesai':'Berjalan'}] — Tindakan: ${esc(p.tindakan)} | Tenggat: ${esc(p.tenggat)} | Plan B: ${esc(p.alternatif)}</li>`).join('')}</ul>` : '<p style="color:var(--text-muted);">Belum ada rencana langkah.</p>'}</div>
                 <div class="summary-block" style="margin-bottom:0;"><h4>4. Konsultasi BK <span class="tag ${u.consultations.length?'tag-green':'tag-red'}">${u.consultations.length ? u.consultations.length + ' Pengajuan' : 'Belum Diisi'}</span></h4>${u.consultations.length ? `<ul style="padding-left:18px;">${u.consultations.map(c=>`<li><strong>${esc(c.topik)}</strong> [${esc(c.status)}] — ${esc(c.tanggal)}, ${esc(c.metode)} (${esc(c.waktu)})</li>`).join('')}</ul>` : '<p style="color:var(--text-muted);">Belum ada pengajuan konsultasi.</p>'}</div>`;
@@ -1445,6 +2053,7 @@
         function renderInspectModal() {
             const u = cachedAdminUsers.find(x=>x.email===currentInspectEmail); if(!u) return;
             const filledCount = 4 - getMissingSections(u).length;
+            const dom = analyzeKenaliDiri(u.kenaliDiri);
             document.getElementById('insEmail').innerText = u.email;
             document.getElementById('insStatusTag').className = `tag ${u.allowed!==false?'tag-green':'tag-red'}`;
             document.getElementById('insStatusTag').innerText = u.allowed!==false?'Akses Aktif':'Dinonaktifkan';
@@ -1452,7 +2061,18 @@
             document.getElementById('icnt-banding').innerText = u.comparisons.length;
             document.getElementById('icnt-rencana').innerText = u.plans.length;
             document.getElementById('icnt-konsul').innerText = u.consultations.length;
-            document.getElementById('ipane-kenali').innerHTML = u.kenaliDiri ? `<div class="grid-2"><div class="stat-tile" style="text-align:left;"><div class="lbl">Minat</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.minat)}</p></div><div class="stat-tile" style="text-align:left;"><div class="lbl">Aktivitas</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.aktivitas)}</p></div><div class="stat-tile" style="text-align:left;"><div class="lbl">Kekuatan</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.kekuatan)}</p></div><div class="stat-tile" style="text-align:left;"><div class="lbl">Dikembangkan</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.kembang)}</p></div></div>` : `<p style="text-align:center;padding:20px;color:var(--text-muted);">Belum mengisi Kenali Diri.</p>`;
+            document.getElementById('ipane-kenali').innerHTML = u.kenaliDiri ? `
+                <div class="row-card" style="background:#FFFDF7; border-left-color:var(--gold-500);">
+                    <div><strong>Rumpun Bidang Terdeteksi: ${esc(u.kenaliDiri.domainLabel || dom.label)}</strong>
+                    <p style="font-size:12.5px; color:var(--text-sub); margin-top:3px;">Saran Jurusan: ${(u.kenaliDiri.recommendedMajors || dom.majors).map(esc).join(', ')}</p>
+                    <p style="font-size:12px; color:var(--navy-900); margin-top:4px;"><strong>Pilihan:</strong> Minat (${esc((u.kenaliDiri.selectedMinat||[]).join(', ')||'-')}) • Aktivitas (${esc((u.kenaliDiri.selectedAktivitas||[]).join(', ')||'-')}) • Kekuatan (${esc((u.kenaliDiri.selectedKekuatan||[]).join(', ')||'-')})</p></div>
+                </div>
+                <div class="grid-2">
+                    <div class="stat-tile" style="text-align:left;"><div class="lbl">Cerita Minat</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.minat)}</p></div>
+                    <div class="stat-tile" style="text-align:left;"><div class="lbl">Cerita Aktivitas</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.aktivitas)}</p></div>
+                    <div class="stat-tile" style="text-align:left;"><div class="lbl">Cerita Kekuatan</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.kekuatan)}</p></div>
+                    <div class="stat-tile" style="text-align:left;"><div class="lbl">Dikembangkan</div><p style="font-size:13px;margin-top:4px;">${esc(u.kenaliDiri.kembang)}</p></div>
+                </div>` : `<p style="text-align:center;padding:20px;color:var(--text-muted);">Belum mengisi Kenali Diri.</p>`;
             document.getElementById('ipane-banding').innerHTML = u.comparisons.length ? u.comparisons.map(c=>`<div class="row-card" style="background:#fff;"><div><strong>${esc(c.nama)}</strong> (${esc(c.minat)})<p style="font-size:12.5px;color:var(--text-sub);">Syarat: ${esc(c.syarat)} • Biaya: ${esc(c.biaya)} • Lokasi: ${esc(c.lokasi)} • Tenggat: ${esc(c.tenggat)} • Info: ${esc(c.info)}</p></div></div>`).join('') : `<p style="text-align:center;padding:20px;color:var(--text-muted);">Belum ada perbandingan.</p>`;
             document.getElementById('ipane-rencana').innerHTML = u.plans.length ? u.plans.map(p=>`<div class="row-card ${p.done?'done':''}" style="background:#fff;"><div><strong>${esc(p.tujuan)}</strong> (${p.done?'Selesai':'Berjalan'})<p style="font-size:12.5px;color:var(--text-sub);">Tindakan: ${esc(p.tindakan)} • Tenggat: ${esc(p.tenggat)} • Dukungan: ${esc(p.dukungan)} • Plan B: ${esc(p.alternatif)}</p></div></div>`).join('') : `<p style="text-align:center;padding:20px;color:var(--text-muted);">Belum ada rencana.</p>`;
             document.getElementById('ipane-konsul').innerHTML = u.consultations.length ? u.consultations.map(c=>`<div class="row-card ${c.status==='Selesai'?'done':''}" style="background:#fff;"><div style="flex:1;"><strong>${esc(c.topik)}</strong> <span class="tag tag-navy">${esc(c.status)}</span><p style="font-size:12px;color:var(--text-sub);">${esc(c.nama)} • ${esc(c.tanggal)} (${esc(c.waktu)})</p><p style="font-size:13px;margin-top:4px;">${esc(c.catatan)}</p></div><select onchange="adminUpdateConsultStatus('${esc(u.email)}',${c.id},this.value)" style="padding:6px 9px;border-radius:9px;border:2px solid var(--border);font-size:12px;font-weight:700;"><option value="Menunggu" ${c.status==='Menunggu'?'selected':''}>Menunggu</option><option value="Dijadwalkan" ${c.status==='Dijadwalkan'?'selected':''}>Dijadwalkan</option><option value="Selesai" ${c.status==='Selesai'?'selected':''}>Selesai</option></select></div>`).join('') : `<p style="text-align:center;padding:20px;color:var(--text-muted);">Belum ada konsultasi.</p>`;
@@ -1470,8 +2090,9 @@
             const qMon = (document.getElementById('admSearchMonitor')?.value||'').toLowerCase();
             document.getElementById('admMonitorList').innerHTML = users.filter(u=>!qMon||u.email.toLowerCase().includes(qMon)).map((u,i)=>{
                 const filledCount = 4 - getMissingSections(u).length;
+                const domBadge = u.kenaliDiri ? `<span class="tag tag-gold">${esc(u.kenaliDiri.domainLabel || analyzeKenaliDiri(u.kenaliDiri).label)}</span>` : '';
                 return `<div class="row-card ${u.allowed===false?'blocked':''}">
-                    <div><strong>${i+1}. ${esc(u.email)}</strong> <span class="tag ${u.allowed!==false?'tag-green':'tag-red'}">${u.allowed!==false?'Aktif':'Dinonaktifkan'}</span> <span class="tag ${filledCount===4?'tag-green':'tag-navy'}">Progres: ${filledCount}/4</span><p style="font-size:12px;color:var(--text-sub);margin-top:3px;">Kenali Diri: ${u.kenaliDiri?'Sudah':'Belum'} • Bandingkan: ${u.comparisons.length} • Rencana: ${u.plans.length} • Konsultasi: ${u.consultations.length}</p></div>
+                    <div><strong>${i+1}. ${esc(u.email)}</strong> <span class="tag ${u.allowed!==false?'tag-green':'tag-red'}">${u.allowed!==false?'Aktif':'Dinonaktifkan'}</span> <span class="tag ${filledCount===4?'tag-green':'tag-navy'}">Progres: ${filledCount}/4</span> ${domBadge}<p style="font-size:12px;color:var(--text-sub);margin-top:3px;">Kenali Diri: ${u.kenaliDiri?'Sudah':'Belum'} • Bandingkan: ${u.comparisons.length} • Rencana: ${u.plans.length} • Konsultasi: ${u.consultations.length}</p></div>
                     <div style="display:flex; gap:7px; flex-wrap:wrap;">
                         <button class="btn btn-navy btn-sm" onclick="openInspectModal('${esc(u.email)}')">Cek Progres</button>
                         <button class="btn btn-gold btn-sm" onclick="adminDownloadStudentPDF('${esc(u.email)}', this)">Unduh PDF</button>
@@ -1494,6 +2115,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            renderChoicePills();
             if (localStorage.getItem(SESSION_ADM_KEY)==='true') { launchAdminApp(); return; }
             const saved = localStorage.getItem(SESSION_STU_KEY);
             if (saved) {
